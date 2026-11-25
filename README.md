@@ -1,0 +1,3 @@
+# Humanitarians AI Fellowship
+
+This repo holds my research on source-grounded hallucination checks for LLM/RAG systems, done with Humanitarians AI. The research question is: when do LLM hallucination checks actually work? In my earlier Aegis project, paraphrase-consistency checks caught fabricated-premise prompts but did not generalize to ordinary factual errors. This work tests source-grounded verification instead, which means checking each claim in an LLM answer against the passage it cites in a RAG system. The required output is a research paper. The repo also holds hours logs (`hours/`), bi-weekly reports (`reports/`), research notes (`research/`), paper drafts (`paper/`), and finished videos (`videos/`).

@@ -1,0 +1,13 @@
+# Python
+venv/
+.venv/
+__pycache__/
+.env
+
+# OS
+.DS_Store
+
+# Video/audio files stay out of git (captions .srt and markdown stay in)
+*.mp4
+*.mov
+*.wav
