@@ -12,3 +12,6 @@ __pycache__/
 *.mov
 *.wav
 *.mp3
+
+# Downloaded datasets (fetched by URL, never committed)
+data/
