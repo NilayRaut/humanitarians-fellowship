@@ -1,6 +1,6 @@
 # CLAUDE.md: rules for this repo
 
-- Update `HANDOFF.md` at the end of every session.
+- Update `HANDOFF.md` locally at the end of every session. It is gitignored and never committed.
 - Never push or add remotes unless I say so.
 - No Co-Authored-By trailers in commit messages.
 - Never edit `videos/` without asking.
