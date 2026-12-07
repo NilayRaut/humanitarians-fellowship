@@ -1,5 +1,9 @@
 # Local-only session notes (never committed)
 HANDOFF.md
+REQUIREMENTS.md
+
+# Local hours log (published record is the fork's weekly-hours files)
+hours/
 
 # Python
 venv/
