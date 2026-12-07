@@ -1,0 +1,7 @@
+file '/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/clips/_work/audio-B00.wav'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/clips/_work/audio-B01.wav'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/clips/_work/audio-B02.wav'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/clips/_work/audio-B03.wav'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/clips/_work/audio-B04.wav'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/clips/_work/audio-B05.wav'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/clips/_work/audio-B06.wav'
