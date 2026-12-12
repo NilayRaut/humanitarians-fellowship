@@ -1,3 +1,10 @@
+# Local-only session notes (never committed)
+HANDOFF.md
+REQUIREMENTS.md
+
+# Local hours log (published record is the fork's weekly-hours files)
+hours/
+
 # Python
 venv/
 .venv/
@@ -12,3 +19,6 @@ __pycache__/
 *.mov
 *.wav
 *.mp3
+
+# Downloaded datasets (fetched by URL, never committed)
+data/
