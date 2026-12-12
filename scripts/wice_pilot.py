@@ -61,6 +61,7 @@ def missing_facts(claim, remaining):
 
 if __name__ == "__main__":
     totals = {}
+    tight_totals = {}
     for split in ["train", "dev", "test"]:
         supported = load_supported(CLAIM_DIR / f"{split}.jsonl")
         kept = [r for r in supported if not starts_with_pronoun(r["claim"])]
@@ -72,9 +73,15 @@ if __name__ == "__main__":
                 print("  MISMATCH:", split, r.get("meta", r["claim"][:60]))
 
         survivors = [r for r in kept if missing_facts(r["claim"], delete_support(r))]
+        # Tight rule: some missing fact was in the full evidence, so the deletion removed it.
+        tight = [r for r in survivors
+                 if any(f in " ".join(r["evidence"]) for f in missing_facts(r["claim"], delete_support(r)))]
         totals[split] = len(survivors)
+        tight_totals[split] = len(tight)
         print(split, "supported:", len(supported),
               "after pronoun filter:", len(kept),
-              "both-absent survivors:", len(survivors))
+              "both-absent survivors:", len(survivors),
+              "tight:", len(tight))
 
-    print("train + test survivors:", totals["train"] + totals["test"])
+    print("train + test survivors:", totals["train"] + totals["test"],
+          "tight:", tight_totals["train"] + tight_totals["test"])
