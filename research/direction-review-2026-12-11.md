@@ -27,20 +27,20 @@ The review scored directions with an earlier 6-criterion rubric. On 2026-12-11 t
 - Most of the comparison is already published (the RAGTruth paper; SAC3).
 
 ## Prior work that shaped the outcome
-Tags: **[Nilay]** read by Nilay; **[AI-assisted]** checked in full text with Claude Code; **[AI-reported]** read by an AI agent, not yet verified.
+Tags: **[Nilay]** read by Nilay; **[AI-assisted]** checked in full text with Claude Code; **[AI-reported]** read by an AI agent, not yet verified; **[AI-reported, checked by Nilay]** read by an AI agent, then checked by Nilay (2026-12-12).
 
 | Paper | What it shows | Why it matters here | Tag |
 |---|---|---|---|
 | RAGTruth (Niu et al. 2024, arXiv 2401.00396) | Span-level hallucination labels from vendor annotators | The dataset; the source of `implicit_true` | Data: [Nilay]. Paper: [AI-assisted] |
 | VeriGray (arXiv 2510.21118) | Out-dependent sentences are mostly labelled faithful (zero-shot LLMs, summaries) | Motivated the detector contrast; its result doesn't cover trained detectors | [Nilay] + [AI-assisted] |
 | Gómez García 2026 (Zenodo 21693377, preprint) | `implicit_true` counts and a null detector result (p = 0.491); assumes the labels are correct | Covers the detector half; the truth audit is still open | [AI-assisted] |
-| SAC3 (Zhang et al. 2023, arXiv 2311.01740) | Question rephrasing catches hallucinations; QA only, closed-book | One reason the earlier idea was dropped | [AI-reported] |
+| SAC3 (Zhang et al. 2023, arXiv 2311.01740) | Question rephrasing catches hallucinations; QA only, closed-book | One reason the earlier idea was dropped | [AI-reported, checked by Nilay] |
 | Ramprasad & Wallace (NeurIPS 2025) | Parametric knowledge sways a GPT-based factuality checker | Closest prior work to E′; small checkers untested | [AI-assisted] |
 | McKenna et al. 2023 | LLMs accept hypotheses seen in training, whatever the premise says | E′ extends this to small trained checkers | [AI-reported] |
 | MiniCheck (Tang et al. 2024) | Training data built by removing supporting sentences | Its E′ result is predictable, so it's reported separately | [AI-assisted] |
 | AlignScore (2023) | Grounding checker | E′'s main checker | [AI-assisted] |
 | Cao et al. 2022 | Separates factual from non-factual hallucinations | Earlier "true but unsupported" work | [AI-assisted] |
-| Deng et al. 2026 (arXiv 2609.08943) | LLM verifiers keep their verdicts after evidence removal | Neighbouring result; LLMs only | [AI-reported] |
+| Deng et al. 2026 (arXiv 2609.08943) | LLM verifiers keep their verdicts after evidence removal | Neighbouring result; LLMs only | [AI-reported, checked by Nilay] |
 
 ## Appendix: rubric for research directions (revised 2026-12-11)
 Each criterion gets 0, 1 or 2 points, for a total out of 14. The plan is scored as written today.
