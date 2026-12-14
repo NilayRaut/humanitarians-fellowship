@@ -1,0 +1,23 @@
+{
+  "status": "ready",
+  "output": "/home/nilay/Projects/brutalist.art/renders/hai-what-is-rag-vertical.mp4",
+  "sha256": "8f6e7b6eeb069124c527387c27d19eb1e3ff9e8424170b3c59a3c4c36f16067d",
+  "duration_s": 79.5,
+  "input_sha256": {
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/media/B00.png": "0590684fbadb8564b5fe1be5e6315151cdca4098436914be59382f0751f515ff",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/media/B01.png": "45cfcd29ccba88643f30843253e411fc2bd3655a0ef533ba0be50029a3a3618d",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/media/B02.png": "188cb35221cc9988e6bb2fd8e3fd4ad8e13146351b41ad616c4b0a0134aa67a1",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/media/B03.png": "62df79114d9d77f653770872683003ae6312d26b58b9fa954b1f7e1d20cfc0f3",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/media/B04.png": "18777136abea88ebd8f2005467eed5a9a67549d7c42eb071bc75c1b151d99cfa",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/media/B05.png": "945638f88ab2c04969f4c89b22c048971c85c40efcfd0ca35047d63e2bd329f2",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/media/B06.png": "c0debfee14d6cbf9dddade6f5a7df1cc893478c65159784971ede4b1af1f76d7",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/mp3/beat-B00.mp3": "3c53a28dfb6a345b6c0a971d97ef5a9ba452b44b4601756b44d039ec87488cd9",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/mp3/beat-B01.mp3": "bb74e1b1849f40291dd43e5ed1d294fa157ae9ff0a86c04c1a1398cf80329d25",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/mp3/beat-B02.mp3": "ca97fd6f380f8ce9ea4dbc283d39abb998976d26655acbe329bd972708da5af2",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/mp3/beat-B03.mp3": "a68f64fd32e1101013c72aa9af632bfec493ac90af3041e1f53d0084eb89c5c9",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/mp3/beat-B04.mp3": "6b68529eb9778fbbba1376a0396c69920657aa262c46ba0adf9d2d9068a287f6",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/mp3/beat-B05.mp3": "336b538c7bfc3cfb572bf5f869ac61e3234437fbe53ba1f56b6ea5c5f334613b",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/03-what-is-rag/vertical/mp3/beat-B06.mp3": "93574825dbaa6f24265f377f7877eaa2a959a0d5741e76c5aa8de085bb8e2f21"
+  },
+  "at": "2026-12-14T01:02:42.333624+00:00"
+}
