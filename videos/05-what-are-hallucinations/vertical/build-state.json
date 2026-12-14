@@ -1,0 +1,27 @@
+{
+  "status": "ready",
+  "output": "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/hai-what-are-hallucinations-vertical.mp4",
+  "sha256": "036b6f496ec6308b91205bc11eec9a1f52dc2a3e88fb9ac2c4f2205c43f9f76d",
+  "duration_s": 134.33333333333334,
+  "input_sha256": {
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/media/B00.png": "1bd0bf0a3e786478ddb9e20536e2fc93e0f5b7aad42fed4a6221c806943dabdf",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/media/B01.png": "820ce39a8918ec07339d3b828801dc958d568d20c83b0f739a32336f1cda589a",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/media/B02.png": "2d49ced2477d24579964e06083b1d067dc28d8440929059877817aa1a61e613e",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/media/B03.png": "0524d4071d146a8fac0ee7bbfe7f650bd1375b65ed3526af3bed8b1d4fd74f67",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/media/B04.png": "ec34baa162a49101d98ba9a41658c38e370482e9db7b9c9e8d13dff4efaa581f",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/media/B05.png": "b867854d28b2bb8eb59d5d1050ddad7d15aa67f6428e8b5100d2b4596572ffdd",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/media/B06.png": "fbeca5dc94a79e1c71158c9aca5d92017362fdd781a89e557694172e9add5c8f",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/media/B07.png": "69d62031ede7ef9aadd56a5a0fddb804298bb4e19b99bfbb2ee2e7a7ae337784",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/media/B08.png": "d485520dcfbd430bf94bb1e22cc6a64d4c256e55182c366002ecbcc8017114b7",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/mp3/beat-B00.mp3": "232c3e62fc26c8c1b711eedebc86701c98e4ea0b1729cda3516d04789b904b22",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/mp3/beat-B01.mp3": "3817b6292b890a1d758755e146937be5ee6eedd724fed0cae5f2851896ea8d67",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/mp3/beat-B02.mp3": "2646c999af3456b114e7c02fe1af136a92b75f913ebffa8dadfc8f24187b6b46",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/mp3/beat-B03.mp3": "1499173bfb6ec946aae1c37e3798abec9b2ba4bc4862ac7bb264666c48d78895",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/mp3/beat-B04.mp3": "d9e441135c1619eba254a24dda5e424a4a94886a0299b897d526387504927d25",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/mp3/beat-B05.mp3": "5f3e50c916873f8717635b29f15456d54602e426349b6d049f53d4c0a0bc9cfc",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/mp3/beat-B06.mp3": "59989703c398ea48abc9abe6706f27e3a975e0fc322e070497609f2fd41224e9",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/mp3/beat-B07.mp3": "0d96745fbffa9ba67cdea9f86c592f8ee112aa50d5cfe70069d5ad190726ae7d",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/05-what-are-hallucinations/vertical/mp3/beat-B08.mp3": "a81195db5ad7149c278d682b947eee9d2a36190dac207eb28e03beb31c3d44c4"
+  },
+  "at": "2026-12-14T01:44:19.439416+00:00"
+}
