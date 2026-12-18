@@ -5,7 +5,7 @@ Date: 2026-12-18. Status: **exploratory, train split only, AI-assisted** (see Au
 ## Plain English
 1. **HHEM and MiniCheck flag "true but not in the source" sentences less often than other unsupported ones.** The point estimates are lower in all three tasks, and the 95% CI excludes zero in 4 of the 6 checker × task cells.
    **LettuceDetect, which is verified to train on these spans as hallucinations, misses more of them only in Data2txt.** Its QA and Summary gap disappears once span length is held fixed, because `implicit_true` spans are shorter. HHEM was trained on RAGTruth too, but how it treated the flag is not public.
-2. **The one checker not trained on RAGTruth (MiniCheck) flags them 17–19 points less often in QA and summaries.** That fits published results on LLM judges. But RAGTruth can't say whether this happens because the content is *true* or because it's *subtle*: there are only 84 label-matched controls.
+2. **Two checkers not trained on RAGTruth flag them 10–19 points less often in QA and summaries:** MiniCheck −16.7 / −19.0, and FactCG −10.0 / −17.4 (robustness check). That fits published results on LLM judges. But RAGTruth can't say whether this happens because the content is *true* or because it's *subtle*: there are only 84 label-matched controls.
 3. **An AI check of 60 train labels (two AI raters) confirmed the label for 40% (24 of 60).**
    - **23% are clearly wrong.**
      - 15% are actually supported by the source, so the *Baseless* label itself is wrong.
@@ -22,7 +22,7 @@ Date: 2026-12-18. Status: **exploratory, train split only, AI-assisted** (see Au
 |---|---|
 | `PREDICTIONS-claude.md` | Claude's dated predictions plus one amendment. Both were committed before the relevant checker ran. They are not Nilay's P1/P2. |
 | `results/tables.md`, `results/summary.json`, `results/auroc.json` | Every rate, contrast and CI (from `scripts/analyze_claimcheck_explore.py`) |
-| `results/{lettuce,hhem,minicheck}.jsonl` | Raw checker outputs: ids, offsets and scores only, no text |
+| `results/{lettuce,hhem,minicheck,factcg}.jsonl` | Raw checker outputs: ids, offsets and scores only, no text |
 | `figures/*.png` | Charts (from `scripts/plot_claimcheck_explore.py`) |
 | `label-check/` | The AI-judged check of 60 train `implicit_true` labels: codebook, sample, both raters, agreement, resolved verdicts |
 | `detector-audit.md` | What each checker was trained on, with code and model-card citations [AI-reported] |
@@ -70,12 +70,14 @@ RAGTruth labels some hallucination spans `implicit_true`: "correct, but not in t
 | Checker | Trained on RAGTruth? | QA | Summary | Data2txt |
 |---|---|---|---|---|
 | MiniCheck-FT5, sentence flag | no | **−16.7** [−27, −7] | **−19.0** [−32, −7] | −4.7 [−10, +1] |
+| FactCG-DeBERTa, sentence flag (amendment 2, robustness) | no | **−10.0** [−19, −2] | **−17.4** [−29, −7] | not run |
 | HHEM-2.1-Open, sentence flag | yes (in-sample) | −9.9 [−17, −2] | −8.0 [−19, +3] | −17.7 [−22, −13] |
 | LettuceDetect, span hit | yes (in-sample) | −4.6 [−8, −1] | −4.7 [−10, −0] | −13.3 [−17, −10] |
 | LettuceDetect, sentence flag | yes (in-sample) | −3.0 [−7, +2] | −3.9 [−9, +1] | −13.0 [−17, −9] |
 
 **Checking the predictions** (all of them are Claude's):
 - **P-A (MiniCheck flags implicit sentences at least 10 points less, in 2 or more tasks): supported.** QA −16.7 and Summary −19.0. Data2txt is −4.7.
+  - **FactCG replicates this** (amendment 2, scoped and committed before it ran, on the same 591 sentences): QA −10.0 [−19, −2] and Summary −17.4 [−29, −7]; AUROC 0.60 and 0.65. QA sits exactly at the 10-point bar.
 - **P-B (implicit sentences flagged more often than clean ones): supported** for all three checkers in all three tasks. For example, MiniCheck in Summary flags 49.6% of implicit sentences vs 10.7% of clean ones.
 - **P-C (LettuceDetect's implicit hit rate within 10 points of control): holds in QA and Summary (−4.6, −4.7), fails in Data2txt (−13.3).**
   - Its QA and Summary gaps vanish within span-length bins (QA +1.6 / +1.3 / −0.2; Summary −7.7 / −2.1 / 0.0). They come from `implicit_true` spans being shorter, not from the content being true.
@@ -149,7 +151,7 @@ These change how anyone should read RAGTruth numbers for these checkers.
    - At the last commit before that (`ad78c3e`), the training script used the RAGTruth **test** set as its evaluation loader and saved the epoch with the best F1 on it: `scripts/train.py` L19-24, `lettucedetect/models/trainer.py` L104-111.
    - A 10% dev split only appears on 2025-03-21. The paper says only "saving the best-performing checkpoint".
    - If this is right, the published 76.07 / 79.22 example-F1 is slightly optimistic, and v1 saw all of RAGTruth train, with no held-out slice.
-4. **MiniCheck (Flan-T5-L, RoBERTa-L, DeBERTa-L) and FactCG-DeBERTa are the RAGTruth-free options** (ANLI plus synthetic data). RAGTruth appears only in their LLM-AggreFact *evaluation*. That's why MiniCheck-FT5 is the out-of-sample checker here.
+4. **MiniCheck (Flan-T5-L, RoBERTa-L, DeBERTa-L) and FactCG-DeBERTa are the RAGTruth-free options** (ANLI plus synthetic data). RAGTruth appears only in their LLM-AggreFact *evaluation*. That's why MiniCheck-FT5 and FactCG are the out-of-sample checkers here.
 
 ## Demo
 `python app/demo.py` opens a local page (http://127.0.0.1:7860). Paste a source and an answer:
@@ -165,6 +167,10 @@ The built-in examples are made up, and each contains a "true but not in the sour
 - **One fixed threshold (0.5) for every checker and task.** Sentence checkers over-flag Data2txt's JSON sources (48–60% of clean sentences), so their Data2txt contrasts are hard to read.
 - **Simple sentence splitter.** It splits on "a.m." and list numbers. The fragment check shows this doesn't change any contrast, and the demo uses a better splitter.
 - **MiniCheck used a stratified subsample:** 150 per cell, 1,341 sentences.
+- **FactCG is narrower still:** only those sentences' QA and Summary implicit/control cells (591), with no clean baseline and no Data2txt.
+  - It uses a re-implementation of the authors' chunked inference (`claimcheck/detectors.py`).
+  - It needs a no-op shim for `torch.jit.script`, which torch 2.16 removed.
+  - It was added after the other results were known.
 - **The bootstrap resamples sources but not generator models.**
 - **Label check:**
   - It used only 60 spans and two AI raters running on the same model. The κ is an upper bound.
@@ -186,10 +192,11 @@ python -m pytest claimcheck -q
 CC_THREADS=4 python scripts/run_claimcheck_explore.py lettuce
 CC_THREADS=4 python scripts/run_claimcheck_explore.py hhem
 CC_THREADS=6 python scripts/run_claimcheck_explore.py minicheck --per-cell 150
+CC_THREADS=14 python scripts/run_claimcheck_explore.py factcg --per-cell 150 --cells QA:implicit,QA:control,Summary:implicit,Summary:control
 python scripts/analyze_claimcheck_explore.py && python scripts/plot_claimcheck_explore.py
 python scripts/label_check_agreement.py
 ```
-CPU only. On an 8-core Ryzen 7 7735HS with the three running side by side, LettuceDetect took 1.74 s per response, HHEM 1.76 s per sentence, and MiniCheck 4.35 s per sentence (measured over the full runs).
+CPU only. On an 8-core Ryzen 7 7735HS with the three running side by side, LettuceDetect took 1.74 s per response, HHEM 1.76 s per sentence, and MiniCheck 4.35 s per sentence (measured over the full runs). FactCG, run alone afterwards, took 2.07 s per sentence.
 
 ## Authorship
 - **Built by Claude Code** on 2026-12-18. That covers the code, analysis, predictions, figures, this README, the demo, and the research agents' notes and label judgements.

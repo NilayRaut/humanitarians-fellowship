@@ -23,6 +23,7 @@ TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 GROUPS = [("implicit", "implicit_true spans"), ("control", "other Baseless spans"),
           ("clean", "clean sentences")]
 CHECKERS = [("minicheck_sentence_flag", "MiniCheck-FT5\n(not trained on RAGTruth)"),
+            ("factcg_sentence_flag", "FactCG-DeBERTa\n(not trained on RAGTruth; QA/Summary only)"),
             ("hhem_sentence_flag", "HHEM-2.1-Open\n(trained on RAGTruth)"),
             ("lettuce_sentence_flag", "LettuceDetect\n(trained on RAGTruth)")]
 

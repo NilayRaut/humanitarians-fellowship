@@ -12,6 +12,9 @@
 | minicheck_sentence_flag | QA | 66.0% [58–74] (n=150) | 82.7% [76–89] (n=150) | 32.7% [26–40] (n=150) | -16.7 [-27, -7] |
 | minicheck_sentence_flag | Summary | 49.6% [40–59] (n=141) | 68.7% [61–77] (n=150) | 10.7% [6–16] (n=150) | -19.0 [-32, -7] |
 | minicheck_sentence_flag | Data2txt | 89.3% [84–94] (n=150) | 94.0% [90–97] (n=150) | 60.0% [52–68] (n=150) | -4.7 [-10, +1] |
+| factcg_sentence_flag | QA | 77.3% [70–84] (n=150) | 87.3% [82–92] (n=150) | – | -10.0 [-19, -2] |
+| factcg_sentence_flag | Summary | 65.2% [56–74] (n=141) | 82.7% [76–89] (n=150) | – | -17.4 [-29, -7] |
+| factcg_sentence_flag | Data2txt | – | – | – | – |
 | lettuce_sentence_flag|no_fragments | QA | 89.7% [86–93] (n=534) | 92.5% [89–95] (n=265) | 0.0% [0–0] (n=264) | -2.8 [-7, +2] |
 | lettuce_sentence_flag|no_fragments | Summary | 91.5% [86–96] (n=141) | 95.4% [93–97] (n=438) | 0.0% [0–0] (n=288) | -3.9 [-9, +1] |
 | lettuce_sentence_flag|no_fragments | Data2txt | 79.5% [76–83] (n=657) | 92.5% [90–94] (n=716) | 0.7% [0–2] (n=299) | -13.0 [-17, -9] |

@@ -145,6 +145,7 @@ def main():
     lettuce = {r["response_id"]: r["pred"] for r in read_jsonl(RES / "lettuce.jsonl")}
     hhem = {r["key"]: r["score"] for r in read_jsonl(RES / "hhem.jsonl")}
     minicheck = {r["key"]: r["score"] for r in read_jsonl(RES / "minicheck.jsonl")}
+    factcg = {r["key"]: r["score"] for r in read_jsonl(RES / "factcg.jsonl")}  # amendment 2
 
     all_rows = []
     if lettuce:
@@ -154,6 +155,8 @@ def main():
         all_rows += summarise("hhem_sentence_flag", outcomes(units, hhem, score_flag))
     if minicheck:
         all_rows += summarise("minicheck_sentence_flag", outcomes(units, minicheck, score_flag))
+    if factcg:
+        all_rows += summarise("factcg_sentence_flag", outcomes(units, factcg, score_flag))
 
     # Sensitivity: drop fragment sentences everywhere (mainly changes the clean baseline).
     nofrag = [u for u in units if not u["fragment"]]
@@ -222,7 +225,7 @@ def main():
     # AUROC = P(a random implicit sentence gets a HIGHER support score than a random
     # control sentence). 0.5 = no difference; >0.5 = implicit looks more supported.
     auroc_rows = []
-    for name, scores in (("hhem", hhem), ("minicheck", minicheck)):
+    for name, scores in (("hhem", hhem), ("minicheck", minicheck), ("factcg", factcg)):
         for task in TASKS:
             got = {g: [scores[k] for k in {f'{u["response_id"]}:{u["sent_start"]}'
                                            for u in units if u["pure"] and u["task"] == task
