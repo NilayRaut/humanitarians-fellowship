@@ -45,7 +45,20 @@ RAGTruth labels some hallucination spans `implicit_true`: "correct, but not in t
 <!-- PART2 -->
 
 ## Part 3: findings from reading the checkers' code and cards
-<!-- PART3 -->
+These change how anyone should read RAGTruth numbers for these checkers.
+
+1. **LettuceDetect trains and scores `implicit_true` spans as hallucinations.**
+   - Its RAGTruth preprocessing copies only `start`, `end` and `label_type`. It drops `implicit_true` and `due_to_null`: `lettucedetect/preprocess/preprocess_ragtruth.py`, `create_sample`, in the installed v0.2.3 (checked by Claude) and at the 2025-02-10 upload-time commit (checked by an agent, permalinks in `detector-audit.md`).
+   - So the most-used open RAGTruth detector learns "true but not in source" as a hallucination, and its published scores reward that.
+2. **HHEM-2.1-Open was trained on RAGTruth train, though its model card doesn't say so.**
+   - Source: Tamber et al., arXiv 2505.04847v2 §2, a Vectara-coauthored paper: "While specific training details remain confidential, we note that HHEM-2.1-open was trained using the RAGTruth training set among other datasets." Claude checked this sentence in the paper's text.
+   - So HHEM's RAGTruth results are in-domain, and its train-split numbers here are in-sample.
+3. **LettuceDetect v1's published test scores were probably chosen on the test set.** [AI-reported, inferred; check before citing]
+   - The v1 weights were uploaded on 2025-02-10.
+   - At the last commit before that (`ad78c3e`), the training script used the RAGTruth **test** set as its evaluation loader and saved the epoch with the best F1 on it: `scripts/train.py` L19-24, `lettucedetect/models/trainer.py` L104-111.
+   - A 10% dev split only appears on 2025-03-21. The paper says only "saving the best-performing checkpoint".
+   - If this is right, the published 76.07 / 79.22 example-F1 is slightly optimistic, and v1 saw all of RAGTruth train, with no held-out slice.
+4. **MiniCheck (Flan-T5-L, RoBERTa-L, DeBERTa-L) and FactCG-DeBERTa are the RAGTruth-free options** (ANLI plus synthetic data). RAGTruth appears only in their LLM-AggreFact *evaluation*. That's why MiniCheck-FT5 is the out-of-sample checker here.
 
 ## Demo
 `python app/demo.py` opens a local page (http://127.0.0.1:7860). Paste a source and an answer:
