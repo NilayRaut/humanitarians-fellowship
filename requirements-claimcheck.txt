@@ -1,0 +1,14 @@
+accelerate==1.16.0
+gradio==6.17.3
+lettucedetect==0.2.3
+matplotlib==3.11.2
+nltk==3.10.4
+numpy==2.4.6
+pandas==3.1.2
+protobuf==7.37.0
+pytest==9.2.0
+scipy==1.17.1
+sentencepiece==0.2.3
+tokenizers==0.22.2
+# torch==2.16.0 (CPU build): install first from https://download.pytorch.org/whl/cpu
+transformers==4.57.6
