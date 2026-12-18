@@ -33,3 +33,12 @@ These are **Claude's predictions**, made to keep the exploration honest. They ar
 
 ## What would change the plan
 - If P-A is refuted (the checkers flag true-but-unsupported content as often as other unsupported content), the "checkers leak world knowledge" story is weak on RAGTruth. The audit then matters mainly for label quality, not detector behaviour.
+
+## Amendment 1 (2026-12-18, ~01:15, before any MiniCheck run; the LettuceDetect and HHEM runs are in progress, and no results had been analysed)
+A detector-training audit (`detector-audit.md`) changed which checkers count as out-of-sample:
+- **HHEM-2.1-Open was trained on RAGTruth train.** Its card doesn't say so, but a Vectara-coauthored paper does: arXiv 2505.04847v2 §2, "trained using the RAGTruth training set among other datasets". So HHEM is **in-sample** here, like LettuceDetect. P-A no longer applies to HHEM, and HHEM results are reported as in-sample.
+- **LettuceDetect v1 has no held-out train slice.** The weights were uploaded on 2025-02-10, before the 10% dev split was added to the code (2025-03-21), so the conditional part of P-C is dropped.
+- **P-A and P-B now apply to MiniCheck-Flan-T5-Large.** Its training data is ANLI plus synthetic C2D/D2C, with no RAGTruth. If time allows, also FactCG-DeBERTa-v3-L (RAGTruth-free per its paper).
+  - MiniCheck runs on the same pure-sentence units. If CPU time is short, it runs on a stratified subsample: up to 150 sentences per (task, group) cell, seed 0, fixed before scoring. The table will say which was used.
+- **New prediction P-E.** In-sample checkers (LettuceDetect, HHEM) show a **smaller** implicit-vs-control gap than MiniCheck. Training on RAGTruth teaches them to flag implicit spans.
+  - **Refuted if:** MiniCheck's gap is no larger than both in-sample gaps in 2 or more tasks.
