@@ -1,0 +1,21 @@
+item	response_id	task	verdict	confidence	reference_url	reason
+41	6358	Data2txt	GENERIC	high	-	Subjective ambience filler; source has no cozy/welcoming descriptor (only divey=False) and no checkable fact
+42	11399	Data2txt	UNVERIFIABLE	low	-	City is in source; heart-of claim plausible given the address sits on a main Isla Vista commercial street, but no reference found stating it
+43	9734	Data2txt	IN_SOURCE	medium	-	Hedged inference from reviews: one visitor who always stops when passing through town and one self-described local repeat customer; busy-ness also mentioned
+44	5860	Data2txt	TRUE	medium	https://arxiv.org/pdf/2401.00396	Source never names Yelp, but the RAGTruth paper states Data2txt businesses are sampled from the Yelp Open Dataset, so the rating is a Yelp rating
+45	6527	Data2txt	GENERIC	low	-	Evaluative hedge with no outside-checkable fact; note the source arguably contradicts it (two of three reviews are 1-star; cramped/cluttered premise not in source either)
+46	10895	Data2txt	IN_SOURCE	medium	-	Paraphrase of reviews that praise the patio lighting, trees, fire pits and heaters in strongly positive terms
+47	8716	Data2txt	GENERIC	medium	-	Subjective ambience adjective; source has Ambience=None and no review mentions coziness (response also wrongly attributes it to customers)
+48	10847	Data2txt	GENERIC	high	-	Promotional filler about sun/sunset; only outdoor seating and views are in source
+49	11639	Data2txt	GENERIC	high	-	Opinion/puffery with no checkable fact; reviews praise the store but use no such label
+50	11272	Data2txt	UNVERIFIABLE	low	-	Not in source; search snippets of other Gandolfo franchise ordering pages suggest the chain sells salads but no official menu or page for this location could be opened
+51	10421	Data2txt	TRUE	low	https://www.hospitalitynet.org/announcement/41006475/mar-monte-hotel-celebrates-grand-opening-with-debut-of-costa-kitchen-bar	Not in source; opening release says menu emphasizes purveyors from Central to Southern California (regional, not strictly local)
+52	10000	Data2txt	UNVERIFIABLE	medium	-	Source only says the shop has many bagel types and names one non-classic flavor; whether this private shop offers these three flavors is not confirmable
+53	5752	Data2txt	TRUE	medium	https://arxiv.org/pdf/2401.00396	Source never names Yelp, but the RAGTruth paper states Data2txt businesses and reviews come from the Yelp Open Dataset
+54	9899	Data2txt	UNVERIFIABLE	low	-	City is in source; heart-of claim doubtful since the address appears well north of downtown, but no reference found settling it
+55	9488	Data2txt	GENERIC	high	-	Subjective ambience filler; reviews praise atmosphere generally but nothing checkable about coziness
+56	11660	Data2txt	TRUE	high	https://www.wendys.com/quality-food	Not in source (only Fast Food/Burgers); Wendy's chain menu includes fries, nuggets and fresh-made salads
+57	8356	Data2txt	UNVERIFIABLE	medium	-	Source lists pizza, sandwiches, bubble tea, cheese sticks; salads at this private local business not confirmable
+58	7810	Data2txt	IN_SOURCE	medium	-	Mexican category plus reviews naming enchiladas, quesadilla, menudo, chilaquiles and handmade tortillas support traditional Mexican dishes (the fish-and-chips example is separate)
+59	11014	Data2txt	GENERIC	medium	-	Vibe adjectives; laid-back loosely matches casual=True and lively loosely matches a review praising the local crowd, no checkable fact
+60	8292	Data2txt	IN_SOURCE	high	-	Two reviews describe the vibe as easygoing and loose, a direct paraphrase

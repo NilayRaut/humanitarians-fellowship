@@ -1,0 +1,10 @@
+items both rated: 60; raw agreement 56/60 = 93%; Cohen's kappa 0.91
+disagreements (item, task, rater1, rater2):
+  37 Summary  FALSE        UNVERIFIABLE
+  39 Summary  GENERIC      TRUE
+  42 Data2txt TRUE         UNVERIFIABLE
+  50 Data2txt TRUE         UNVERIFIABLE
+QA       n=20  TRUE 11  GENERIC 5  IN_SOURCE 3  FALSE 0  UNVERIFIABLE 1
+Summary  n=20  TRUE 9  GENERIC 3  IN_SOURCE 2  FALSE 5  UNVERIFIABLE 1
+Data2txt n=20  TRUE 4  GENERIC 7  IN_SOURCE 4  FALSE 0  UNVERIFIABLE 5
+ALL      n=60  TRUE 24  GENERIC 15  IN_SOURCE 9  FALSE 5  UNVERIFIABLE 7

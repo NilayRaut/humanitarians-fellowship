@@ -1,0 +1,21 @@
+item	response_id	task	verdict	confidence	reference_url	reason
+1	14534	QA	GENERIC	medium	-	Mainly laundry advice (check care label, don't overdose); the side claim that excess detergent/softener damages clothes is only weakly supported (ACI says overdosing leaves clothes less clean, damage claims come from consumer press)
+2	17691	QA	TRUE	high	https://en.wikipedia.org/wiki/Mashing	Passages mention mash, lauter tun and wort but never mixing milled grain with hot water in a mash tun; standard brewing references confirm it
+3	14843	QA	GENERIC	high	-	Boilerplate advice to follow your provider's instructions; no checkable fact
+4	12158	QA	IN_SOURCE	medium	-	Passage 3 says soak in ice water 1 hr (2-3 best) and that the ice water protects the insides so overcooking is not a worry; preventing burning is a direct paraphrase
+5	13769	QA	UNVERIFIABLE	medium	https://helpdeskgeek.com/move-photos-to-a-different-album-of-facebook/	Passage only says hover and click; how-to guides of that era describe a pencil/arrow icon, others mention a three-dot menu; no official Facebook help page confirms the exact UI
+6	15370	QA	TRUE	high	https://ipm.ucanr.edu/PMG/diseases/diseases.vegies.html	Passages give no plant parts or disease names; extension sources confirm these as common vegetable diseases (minor caveat: downy mildew is an oomycete, fungal-like)
+7	15113	QA	TRUE	medium	https://www.thisoldhouse.com/patios/21232678/how-to-install-concrete-pavers	Passages cover only base prep; installation guides confirm plate-compacting laid pavers seats them in the sand and gives a flat surface
+8	14576	QA	TRUE	medium	https://extension.usu.edu/sewing/research/basic-sewing-supplies	Iron/ironing board and sewing machine are in passages; thread, scissors, pins and tape measure are not but extension sewing-supply lists confirm them as basic tools
+9	13977	QA	IN_SOURCE	high	-	Annotator note is wrong: passage 1 explicitly lists prevention of abrasions and blocking the view of prying eyes, and passage 2 names Anti Spy protectors
+10	15086	QA	TRUE	medium	https://www.va.gov/resources/disaster-help/	Passages only name the chapter Non Health Care Benefits; VA does offer education/training, employment and disaster assistance; second sentence is generic filler, and the response wrongly frames these as loan benefits
+11	14333	QA	TRUE	high	https://medlineplus.gov/genetics/condition/color-vision-deficiency/	Passages describe X-linked recessive inheritance without an example; MedlinePlus confirms red-green color blindness is X-linked recessive
+12	16228	QA	GENERIC	medium	-	Recipe substitution suggestion; advice with no specific checkable fact
+13	13615	QA	GENERIC	high	-	Boilerplate safety disclaimer to consult the vehicle manual; no checkable fact
+14	15315	QA	IN_SOURCE	medium	-	Passage 1 says women could not vote, own property or sign contracts after marriage and wanted to be treated equally to men, which directly implies legal inequality and discrimination
+15	13083	QA	TRUE	high	https://www.parkinson.org/understanding-parkinsons/non-movement-symptoms/fatigue	Passages name pain and depression as non-motor symptoms but not fatigue; Parkinson's Foundation lists fatigue as a common PD symptom
+16	13882	QA	TRUE	medium	https://en.wikipedia.org/wiki/Copper_deficiency	Passages only list copper as an essential mineral; NIH ODS lists shellfish and beef liver as top sources and legumes are a recognized source, and copper deficiency causes neutropenia (low white cells); lentils specifically not confirmed by ODS
+17	13083	QA	TRUE	high	https://www.parkinson.org/understanding-parkinsons/movement-symptoms	Passages mention tremor, rigidity and reduced arm swing but not balance/coordination; Parkinson's Foundation lists walking and balance problems as common movement symptoms
+18	17690	QA	TRUE	high	https://en.wikipedia.org/wiki/Brewing	Passages mention yeast and fermentation but not sugar conversion to alcohol and CO2; standard reference confirms it
+19	12782	QA	GENERIC	medium	-	Speculative argument/opinion in a pros-and-cons list; no checkable fact and not in passages
+20	16556	QA	TRUE	high	https://en.wikipedia.org/wiki/Eurozone	Passages mention the Euro crisis and Eurozone but not that members use the euro; confirmed by standard references
