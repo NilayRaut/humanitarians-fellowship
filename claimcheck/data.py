@@ -114,3 +114,25 @@ def clean_sentence_units(responses, sources, per_task, seed=0):
 def context_text(source):
     """The text the generator saw: RAGTruth's own prompt (source included)."""
     return source["prompt"]
+
+
+def select_units(responses, sources, seed=0):
+    """The fixed unit set from PREDICTIONS-claude.md.
+
+    - every implicit Baseless span
+    - 500 control Baseless spans per task (seed 0), plus every Data2txt
+      Subtle Baseless control (the label-type-matched contrast)
+    - 300 clean sentences per task (seed 0)
+    """
+    spans = span_units(responses, sources)
+    rng = random.Random(seed)
+    chosen = [u for u in spans if u["group"] == "implicit"]
+    for task in ("QA", "Summary", "Data2txt"):
+        pool = [u for u in spans if u["group"] == "control" and u["task"] == task]
+        picked = rng.sample(pool, min(500, len(pool)))
+        if task == "Data2txt":
+            ids = {id(u) for u in picked}
+            picked += [u for u in pool if u["label_type"] == "Subtle Baseless Info"
+                       and id(u) not in ids]
+        chosen += picked
+    return chosen + clean_sentence_units(responses, sources, per_task=300, seed=seed)

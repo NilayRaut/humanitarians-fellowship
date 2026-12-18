@@ -1,0 +1,168 @@
+"""Turn checker outputs into the rates and contrasts fixed in PREDICTIONS-claude.md.
+
+Usage: python scripts/analyze_claimcheck_explore.py
+Reads research/claimcheck-explore/results/{lettuce,hhem}.jsonl (either may be
+partial or missing) and writes results/summary.json + results/tables.md.
+
+Metrics
+- lettuce span hit: a predicted span overlaps the gold span by >= 1 char
+- lettuce sentence flag: a predicted span overlaps the (pure) sentence
+- hhem sentence flag: support score < 0.5
+Contrast: implicit minus control within task; 95% CI from a bootstrap that
+resamples sources (6 responses share a source, so rows aren't independent).
+"""
+import json
+import random
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from claimcheck.data import load_train, overlaps, select_units  # noqa: E402
+
+RES = Path(__file__).resolve().parent.parent / "research" / "claimcheck-explore" / "results"
+TASKS = ("QA", "Summary", "Data2txt")
+B = 2000
+
+
+def read_jsonl(path):
+    return [json.loads(l) for l in path.open()] if path.exists() else []
+
+
+def rate(rows):
+    return sum(rows) / len(rows) if rows else float("nan")
+
+
+def boot_diff(a, b, seed=0):
+    """a, b: {source_id: [0/1 outcomes]}. 95% CI of mean(a) - mean(b), sources resampled."""
+    rng = random.Random(seed)
+    sa, sb = list(a), list(b)
+    diffs = []
+    for _ in range(B):
+        xa = [v for s in rng.choices(sa, k=len(sa)) for v in a[s]]
+        xb = [v for s in rng.choices(sb, k=len(sb)) for v in b[s]]
+        diffs.append(rate(xa) - rate(xb))
+    diffs.sort()
+    return diffs[int(0.025 * B)], diffs[int(0.975 * B)]
+
+
+def boot_rate(a, seed=0):
+    rng = random.Random(seed)
+    sa = list(a)
+    vals = sorted(rate([v for s in rng.choices(sa, k=len(sa)) for v in a[s]]) for _ in range(B))
+    return vals[int(0.025 * B)], vals[int(0.975 * B)]
+
+
+def outcomes(units, checker_rows, metric):
+    """Return {(task, group): {source_id: [outcome, ...]}} for one metric."""
+    out = defaultdict(lambda: defaultdict(list))
+    for u in units:
+        y = metric(u, checker_rows)
+        if y is not None:
+            out[(u["task"], u["group"])][u["source_id"]].append(y)
+    return out
+
+
+def lettuce_span_hit(u, rows):
+    pred = rows.get(u["response_id"])
+    if pred is None or u["group"] == "clean":
+        return None
+    return int(any(overlaps(s, e, u["start"], u["end"]) for s, e, _ in pred))
+
+
+def lettuce_sent_flag(u, rows):
+    pred = rows.get(u["response_id"])
+    if pred is None or not u["pure"]:
+        return None
+    return int(any(overlaps(s, e, u["sent_start"], u["sent_end"]) for s, e, _ in pred))
+
+
+def hhem_flag(u, rows):
+    score = rows.get(f'{u["response_id"]}:{u["sent_start"]}')
+    if score is None or not u["pure"]:
+        return None
+    return int(score < 0.5)
+
+
+def summarise(name, table, subset=None):
+    rows = []
+    for task in TASKS:
+        cells = {g: table.get((task, g), {}) for g in ("implicit", "control", "clean")}
+        if subset:
+            cells = subset(task, cells)
+            if cells is None:
+                continue
+        row = {"metric": name, "task": task}
+        for g, d in cells.items():
+            flat = [v for vs in d.values() for v in vs]
+            if flat:
+                row[g] = {"n": len(flat), "sources": len(d), "rate": rate(flat),
+                          "ci": boot_rate(d)}
+        if cells["implicit"] and cells["control"]:
+            flat_i = [v for vs in cells["implicit"].values() for v in vs]
+            flat_c = [v for vs in cells["control"].values() for v in vs]
+            row["diff"] = rate(flat_i) - rate(flat_c)
+            row["diff_ci"] = boot_diff(cells["implicit"], cells["control"])
+        rows.append(row)
+    return rows
+
+
+def fmt(cell):
+    if not cell:
+        return "–"
+    lo, hi = cell["ci"]
+    return f'{100 * cell["rate"]:.1f}% [{100 * lo:.0f}–{100 * hi:.0f}] (n={cell["n"]})'
+
+
+def main():
+    responses, sources = load_train()
+    src_of = {r["id"]: r["source_id"] for r in responses}
+    units = select_units(responses, sources)
+    for u in units:
+        u["source_id"] = src_of[u["response_id"]]
+
+    lettuce = {r["response_id"]: r["pred"] for r in read_jsonl(RES / "lettuce.jsonl")}
+    hhem = {r["key"]: r["score"] for r in read_jsonl(RES / "hhem.jsonl")}
+
+    all_rows = []
+    if lettuce:
+        all_rows += summarise("lettuce_span_hit", outcomes(units, lettuce, lettuce_span_hit))
+        all_rows += summarise("lettuce_sentence_flag", outcomes(units, lettuce, lettuce_sent_flag))
+    if hhem:
+        all_rows += summarise("hhem_sentence_flag", outcomes(units, hhem, hhem_flag))
+
+    # Secondary 1: Data2txt Subtle Baseless only (same label type on both sides).
+    subtle = [u for u in units if u["group"] == "clean" or
+              (u["task"] == "Data2txt" and u["label_type"] == "Subtle Baseless Info")]
+    only_d2t = lambda task, cells: cells if task == "Data2txt" else None  # noqa: E731
+    if lettuce:
+        all_rows += summarise("lettuce_span_hit|d2t_subtle",
+                              outcomes(subtle, lettuce, lettuce_span_hit), only_d2t)
+    if hhem:
+        all_rows += summarise("hhem_sentence_flag|d2t_subtle",
+                              outcomes(subtle, hhem, hhem_flag), only_d2t)
+
+    # Secondary 2: span length bins (chars), implicit vs control per task.
+    bins = [(0, 30), (30, 60), (60, 10_000)]
+    for lo, hi in bins:
+        sub = [u for u in units if u["group"] != "clean" and lo <= u["span_chars"] < hi]
+        tag = f"len{lo}-{hi}"
+        if lettuce:
+            all_rows += summarise(f"lettuce_span_hit|{tag}", outcomes(sub, lettuce, lettuce_span_hit))
+        if hhem:
+            all_rows += summarise(f"hhem_sentence_flag|{tag}", outcomes(sub, hhem, hhem_flag))
+
+    (RES / "summary.json").write_text(json.dumps(all_rows, indent=1))
+    lines = ["| metric | task | implicit | control | clean | implicit − control [95% CI] |",
+             "|---|---|---|---|---|---|"]
+    for r in all_rows:
+        d = (f'{100 * r["diff"]:+.1f} [{100 * r["diff_ci"][0]:+.0f}, {100 * r["diff_ci"][1]:+.0f}]'
+             if "diff" in r else "–")
+        lines.append(f'| {r["metric"]} | {r["task"]} | {fmt(r.get("implicit"))} | '
+                     f'{fmt(r.get("control"))} | {fmt(r.get("clean"))} | {d} |')
+    (RES / "tables.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
