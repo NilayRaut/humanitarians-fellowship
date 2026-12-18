@@ -85,7 +85,7 @@ RAGTruth labels some hallucination spans `implicit_true`: "correct, but not in t
 - **Fragments.** Dropping fragment sentences moves the clean baseline (MiniCheck QA clean 32.7% → 23.5%) but no contrast.
 
 **What this adds to the prior work:**
-- This is the first per-checker, span- and sentence-level look at RAGTruth `implicit_true` spans for a checker *not* trained on RAGTruth, across QA, summaries and data-to-text.
+- As far as the prior-work search found, this is the first per-checker, span- and sentence-level look at RAGTruth `implicit_true` spans for a checker *not* trained on RAGTruth, across QA, summaries and data-to-text.
 - It reproduces the direction of the LLM-judge findings (Qi et al. 2025, VeriGray) with a small open NLI checker.
 - It also shows that RAGTruth alone can't settle *why*.
 
