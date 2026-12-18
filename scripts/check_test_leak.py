@@ -1,9 +1,9 @@
-"""Usage: python3 -I scripts/check_test_leak.py <repo root>
+"""Usage: python3 -I scripts/check_test_leak.py [repo root, default: this repo]
 Search branch files (and local drafts) for any 20+ char substring of a TEST implicit_true span.
 Prints only file names and counts, never text."""
 import json, subprocess, sys
 from pathlib import Path
-repo = Path(sys.argv[1])
+repo = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
 spans = []
 for line in open(repo / "data/raw/response.jsonl"):
     r = json.loads(line)
