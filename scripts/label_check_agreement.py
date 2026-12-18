@@ -35,7 +35,8 @@ print("disagreements (item, task, rater1, rater2):")
 for i, (a, b) in zip(items, pairs):
     if a != b:
         print(f"  {i:2} {r1[i]['task']:8} {a:12} {b}")
-# Resolution rule (fixed here, before reading the disagreements): when the raters
+# Resolution rule, written after rater 2's summaries for items 1-20 and 41-60 had come
+# back (so the 42/50 disagreements were known) but before agreement was computed. When the raters
 # differ, a span counts as TRUE only if both said TRUE; otherwise the non-TRUE
 # verdict wins (conservative about confirming the label).
 final = {}

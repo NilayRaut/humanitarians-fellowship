@@ -3,9 +3,14 @@
 Date: 2026-12-18. Status: **exploratory, train split only, AI-assisted** (see Authorship). Nothing here touches the 101 test `implicit_true` spans kept back for the hand audit.
 
 ## Plain English
-1. **All three checkers let "true but not in the source" content through more often than other unsupported content, in every task.** That includes the two checkers trained to flag exactly these spans as hallucinations.
+1. **HHEM and MiniCheck flag "true but not in the source" sentences less often than other unsupported ones.** The point estimates are lower in all three tasks, and the 95% CI excludes zero in 4 of the 6 checker × task cells.
+   **LettuceDetect, which is verified to train on these spans as hallucinations, misses more of them only in Data2txt.** Its QA and Summary gap disappears once span length is held fixed, because `implicit_true` spans are shorter. HHEM was trained on RAGTruth too, but how it treated the flag is not public.
 2. **The one checker not trained on RAGTruth (MiniCheck) flags them 17–19 points less often in QA and summaries.** That fits published results on LLM judges. But RAGTruth can't say whether this happens because the content is *true* or because it's *subtle*: there are only 84 label-matched controls.
-3. **An AI check of 60 train labels (two raters) found the label right only about 40% of the time.** The rest is filler (25%), content the source does support (15%), false (8%, including "true today, false when written"), or impossible to check.
+3. **An AI check of 60 train labels (two AI raters) confirmed the label for 40% (24 of 60).**
+   - **23% are clearly wrong.**
+     - 15% are actually supported by the source, so the *Baseless* label itself is wrong.
+     - 8% are false: 2 solid, 2 that depend on judging truth as of the article's date, and 1 disputed.
+   - **37% have nothing to check** (filler) or couldn't be checked.
 4. **Reading the checkers' code and papers turned up three things the model cards don't say:**
    - LettuceDetect trains on these spans as hallucinations.
    - HHEM was trained on RAGTruth.
@@ -72,9 +77,14 @@ RAGTruth labels some hallucination spans `implicit_true`: "correct, but not in t
 **Checking the predictions** (all of them are Claude's):
 - **P-A (MiniCheck flags implicit sentences at least 10 points less, in 2 or more tasks): supported.** QA −16.7 and Summary −19.0. Data2txt is −4.7.
 - **P-B (implicit sentences flagged more often than clean ones): supported** for all three checkers in all three tasks. For example, MiniCheck in Summary flags 49.6% of implicit sentences vs 10.7% of clean ones.
-- **P-C (LettuceDetect's implicit hit rate within 10 points of control): holds in QA and Summary (−4.6, −4.7), fails in Data2txt (−13.3).** Even trained on these spans as positives, it misses 9–21% of them, against 5–8% of the controls.
+- **P-C (LettuceDetect's implicit hit rate within 10 points of control): holds in QA and Summary (−4.6, −4.7), fails in Data2txt (−13.3).**
+  - Its QA and Summary gaps vanish within span-length bins (QA +1.6 / +1.3 / −0.2; Summary −7.7 / −2.1 / 0.0). They come from `implicit_true` spans being shorter, not from the content being true.
+  - Only the Data2txt gap survives within bins (−21.7 / −8.0 / −2.3).
+  - HHEM and MiniCheck keep their gaps at short and mid lengths in every task (`results/tables.md`, `|len` rows).
 - **P-D (Data2txt Subtle-only contrast goes the same way): both checkers point the same way.** HHEM −20.1 [−25, −15]. MiniCheck −4.2 [−11, +3], which can't be told apart from 0.
-- **P-E (the out-of-sample gap is bigger than the in-sample gaps): holds in QA and Summary, reverses in Data2txt.** In Data2txt, MiniCheck flags 60% of *clean* sentences, and HHEM flags 48%. Sentence checkers misfire on the JSON business records, so there's little room left for a gap.
+- **P-E (the out-of-sample gap is bigger than the in-sample gaps): tested on the same 1,341 sentences, with a paired bootstrap on the difference of gaps (`results/pe_same_units.json`, added after review).**
+  - **QA and Summary:** MiniCheck's gap is larger than LettuceDetect's: −12.0 [−23, −1] and −13.8 [−27, −1]. Against HHEM the difference is in the predicted direction but not significant: −7.3 [−20, +4] and −12.2 [−26, +1].
+  - **Data2txt:** the order reverses: +11.3 [+2, +21] vs LettuceDetect, +10.7 [−0, +22] vs HHEM. There MiniCheck flags 60% of *clean* sentences and HHEM 48%. Sentence checkers misfire on the JSON business records, which leaves little room for a gap.
 
 **Checks added after seeing the results** (exploratory):
 - **Subtlety.** In QA and Summary nearly every Subtle Baseless span is `implicit_true`. Only 84 aren't, and just 47 of those are "pure" sentences. On those, MiniCheck's gap is −0.9 [−22, +29] (QA, n = 18) and −18.5 [−39, +3] (Summary, n = 29). **Too few to separate "true" from "subtle".**
@@ -108,8 +118,12 @@ RAGTruth labels some hallucination spans `implicit_true`: "correct, but not in t
 | UNVERIFIABLE | 1 | 1 | 5 | 7 |
 
 **What it shows:**
-- **"True but not in the source" holds for only about 40% of these spans.** The rest are filler with nothing to check, content the source actually supports, things that can't be checked (mostly specific Yelp businesses), or false.
-- **The FALSE cases are all news summaries, and they come in two kinds:**
+- **Confirmed for 40% of these spans, clearly wrong for 23%.**
+  - The wrong ones are IN_SOURCE, where the *Baseless* label itself is wrong, or FALSE.
+  - The other 37% have nothing to check, or couldn't be checked (mostly specific Yelp businesses).
+- **The 5 FALSE cases are all news summaries.**
+  - Item 37 is disputed: rater 1 said FALSE with low confidence, rater 2 said UNVERIFIABLE, and the tie-break kept rater 1.
+  - The other four come in two kinds:
   - **Plain errors the source's own dates rule out.** Both raters agreed, with high confidence. One span dates a 2014 detention to "April 2013". Another dates a January 2015 drone strike to "early 2012" and credits the estimate to the wrong source.
   - **Anachronisms: true today, false when the article was written.** In an April 2015 article, one span says "now known as Caitlyn" (the name was first used publicly on 2015-06-01). Another mentions "Russia's military intervention in Syria" (it began 2015-09-30).
   - So annotators seem to have judged "true" with hindsight. "True" needs a date.
@@ -158,6 +172,7 @@ The built-in examples are made up, and each contains a "true but not in the sour
   - Only the Summary raters got the "judge truth as of the article's date" instruction, which is where the anachronism FALSE verdicts come from.
   - The codebook had no "contradicted by the source" verdict.
   - It is **not** a substitute for Nilay's audit; it's a pilot of the codebook.
+- **Test-split leak check** (`scripts/check_test_leak.py`). Every committed text file and the local drafts were searched for any 20-character piece of the 101 test `implicit_true` spans. Two files matched, both only on generic phrases ("in the united states", "...and discrimination"). No test content is in this folder, so it's safe to read before the audit.
 - **Nothing here has been checked by a human yet.**
 
 ## Reproduce
@@ -174,7 +189,7 @@ CC_THREADS=6 python scripts/run_claimcheck_explore.py minicheck --per-cell 150
 python scripts/analyze_claimcheck_explore.py && python scripts/plot_claimcheck_explore.py
 python scripts/label_check_agreement.py
 ```
-CPU only. On an 8-core Ryzen 7 7735HS with the three running side by side, LettuceDetect took about 1.5 s per response, HHEM about 1.5 s per sentence, and MiniCheck about 5–7 s per sentence.
+CPU only. On an 8-core Ryzen 7 7735HS with the three running side by side, LettuceDetect took 1.74 s per response, HHEM 1.76 s per sentence, and MiniCheck 4.35 s per sentence (measured over the full runs).
 
 ## Authorship
 - **Built by Claude Code** on 2026-12-18. That covers the code, analysis, predictions, figures, this README, the demo, and the research agents' notes and label judgements.

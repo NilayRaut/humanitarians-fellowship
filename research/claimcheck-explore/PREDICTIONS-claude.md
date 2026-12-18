@@ -42,3 +42,11 @@ A detector-training audit (`detector-audit.md`) changed which checkers count as 
   - MiniCheck runs on the same pure-sentence units. If CPU time is short, it runs on a stratified subsample: up to 150 sentences per (task, group) cell, seed 0, fixed before scoring. The table will say which was used.
 - **New prediction P-E.** In-sample checkers (LettuceDetect, HHEM) show a **smaller** implicit-vs-control gap than MiniCheck. Training on RAGTruth teaches them to flag implicit spans.
   - **Refuted if:** MiniCheck's gap is no larger than both in-sample gaps in 2 or more tasks.
+
+## Note added 2026-12-18 ~03:20 (after review; the text above is unchanged)
+- **Amendment 1 says "no results had been analysed". That's not quite accurate.** Before it was written, a smoke-test table had been printed, covering at most 20 items per checker, from one task (Summary): LettuceDetect hit 7 of 7 spans in both groups, and HHEM flagged 9 of 20 implicit sentences. That's far too little to inform the amendment, but it was seen.
+- **Added after the results** (exploratory, not predicted):
+  - the fragment sensitivity check
+  - AUROC
+  - the Subtle-only contrast (`*-subtle-extra.jsonl`)
+  - the same-units test of P-E (`results/pe_same_units.json`)

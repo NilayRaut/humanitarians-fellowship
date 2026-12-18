@@ -234,6 +234,62 @@ def main():
                                    "mean_support": {g: sum(v) / len(v) for g, v in got.items() if v}})
     (RES / "auroc.json").write_text(json.dumps(auroc_rows, indent=1))
 
+    # Secondary 5 (added after review): P-E needs the SAME sentences for every checker.
+    # Restrict to MiniCheck's 1,341 keys, then bootstrap (resampling sources) the
+    # difference of gaps: (MiniCheck gap) - (other checker gap). Negative gaps mean
+    # implicit flagged less, so a MORE negative MiniCheck gap gives a negative difference.
+    def flags_for(u, checker):
+        key = f'{u["response_id"]}:{u["sent_start"]}'
+        if checker == "lettuce":
+            pred = lettuce.get(u["response_id"])
+            return None if pred is None else int(any(
+                overlaps(s0, e0, u["sent_start"], u["sent_end"]) for s0, e0, _ in pred))
+        sc = (hhem if checker == "hhem" else minicheck).get(key)
+        return None if sc is None else int(sc < 0.5)
+
+    pe_rows = []
+    if minicheck and hhem and lettuce:
+        seen, shared = set(), []
+        for u in units:
+            key = f'{u["response_id"]}:{u["sent_start"]}'
+            if u["pure"] and key in minicheck and key not in seen and u["group"] != "clean":
+                seen.add(key)
+                shared.append(u)
+        for task in TASKS:
+            by_src = defaultdict(list)
+            for u in shared:
+                if u["task"] == task:
+                    by_src[u["source_id"]].append(
+                        (u["group"], {c: flags_for(u, c) for c in ("minicheck", "hhem", "lettuce")}))
+
+            def gap(rows, c):
+                i = [f[c] for g, f in rows if g == "implicit"]
+                k = [f[c] for g, f in rows if g == "control"]
+                return rate(i) - rate(k)
+
+            flat = [x for v in by_src.values() for x in v]
+            row = {"task": task, "n": len(flat),
+                   "gap": {c: gap(flat, c) for c in ("minicheck", "hhem", "lettuce")}}
+            rng, srcs = random.Random(0), list(by_src)
+            for other in ("hhem", "lettuce"):
+                diffs = []
+                for _ in range(B):
+                    sample = [x for s0 in rng.choices(srcs, k=len(srcs)) for x in by_src[s0]]
+                    diffs.append(gap(sample, "minicheck") - gap(sample, other))
+                diffs.sort()
+                row[f"minicheck_minus_{other}"] = {
+                    "diff": row["gap"]["minicheck"] - row["gap"][other],
+                    "ci": [diffs[int(0.025 * B)], diffs[int(0.975 * B)]]}
+            pe_rows.append(row)
+        (RES / "pe_same_units.json").write_text(json.dumps(pe_rows, indent=1))
+        for r in pe_rows:
+            print(f'P-E same units {r["task"]} n={r["n"]} gaps ' +
+                  " ".join(f'{c}={100 * v:+.1f}' for c, v in r["gap"].items()) + " | " +
+                  " ".join(f'MC-{o}={100 * r[f"minicheck_minus_{o}"]["diff"]:+.1f} '
+                           f'[{100 * r[f"minicheck_minus_{o}"]["ci"][0]:+.0f},'
+                           f'{100 * r[f"minicheck_minus_{o}"]["ci"][1]:+.0f}]'
+                           for o in ("hhem", "lettuce")), file=sys.stderr)
+
     (RES / "summary.json").write_text(json.dumps(all_rows, indent=1))
     lines = ["| metric | task | implicit | control | clean | implicit − control [95% CI] |",
              "|---|---|---|---|---|---|"]
