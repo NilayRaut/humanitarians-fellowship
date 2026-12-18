@@ -2,6 +2,7 @@
 
 lettuce: RAGTruth-trained token classifier -> predicted hallucination spans
 hhem:    Vectara HHEM-2.1-Open -> support probability for (premise, hypothesis)
+minicheck: MiniCheck-Flan-T5-Large (no RAGTruth in training) -> support probability
 """
 import os
 
@@ -33,3 +34,15 @@ class Hhem:
         """pairs = [(premise, hypothesis)] -> support probabilities in [0, 1]."""
         with torch.no_grad():
             return [float(x) for x in self.model.predict(pairs)]
+
+
+class MiniCheckFT5:
+    def __init__(self):
+        from minicheck.minicheck import MiniCheck
+        self.model = MiniCheck(model_name="flan-t5-large", cache_dir=None)
+
+    def scores(self, pairs):
+        """pairs = [(document, claim)] -> support probabilities (max over 500-word chunks)."""
+        pred_label, raw_prob, _, _ = self.model.score(docs=[d for d, _ in pairs],
+                                                      claims=[c for _, c in pairs])
+        return [float(x) for x in raw_prob]

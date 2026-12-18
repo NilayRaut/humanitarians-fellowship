@@ -1,6 +1,6 @@
 """Run one checker over the fixed train-split unit set; write scores only.
 
-Usage: python scripts/run_claimcheck_explore.py {lettuce|hhem} [--limit N]
+Usage: python scripts/run_claimcheck_explore.py {lettuce|hhem|minicheck} [--limit N] [--per-cell N]
 Output: research/claimcheck-explore/results/<checker>.jsonl (ids, offsets and
 scores; no response text). Resumable: rows already written are skipped.
 """
@@ -16,7 +16,9 @@ from claimcheck.data import context_text, load_train, select_units  # noqa: E402
 OUT = Path(__file__).resolve().parent.parent / "research" / "claimcheck-explore" / "results"
 
 ap = argparse.ArgumentParser()
-ap.add_argument("checker", choices=["lettuce", "hhem"])
+ap.add_argument("checker", choices=["lettuce", "hhem", "minicheck"])
+ap.add_argument("--per-cell", type=int, default=None,
+                help="sentence checkers: cap each (task, group) cell at N units, seed 0")
 ap.add_argument("--limit", type=int, default=None, help="stop after N new items (timing)")
 args = ap.parse_args()
 
@@ -46,12 +48,24 @@ with out_path.open("a") as out:
             if args.limit and n >= args.limit:
                 break
     else:
-        from claimcheck.detectors import Hhem
-        det = Hhem()
+        if args.checker == "hhem":
+            from claimcheck.detectors import Hhem
+            det = Hhem()
+        else:
+            from claimcheck.detectors import MiniCheckFT5
+            det = MiniCheckFT5()
+        pure = [u for u in units if u["pure"]]
+        if args.per_cell:
+            import random
+            rng = random.Random(0)
+            cells = {}
+            for u in pure:
+                cells.setdefault((u["task"], u["group"]), []).append(u)
+            pure = [u for k in sorted(cells) for u in
+                    rng.sample(cells[k], min(args.per_cell, len(cells[k])))]
         sents = {}
-        for u in units:
-            if u["pure"]:
-                sents[f'{u["response_id"]}:{u["sent_start"]}'] = u
+        for u in pure:
+            sents[f'{u["response_id"]}:{u["sent_start"]}'] = u
         for key, u in sents.items():
             if key in done:
                 continue

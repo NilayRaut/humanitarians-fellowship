@@ -1,13 +1,13 @@
 """Turn checker outputs into the rates and contrasts fixed in PREDICTIONS-claude.md.
 
 Usage: python scripts/analyze_claimcheck_explore.py
-Reads research/claimcheck-explore/results/{lettuce,hhem}.jsonl (either may be
+Reads research/claimcheck-explore/results/{lettuce,hhem,minicheck}.jsonl (either may be
 partial or missing) and writes results/summary.json + results/tables.md.
 
 Metrics
 - lettuce span hit: a predicted span overlaps the gold span by >= 1 char
 - lettuce sentence flag: a predicted span overlaps the (pure) sentence
-- hhem sentence flag: support score < 0.5
+- hhem / minicheck sentence flag: support score < 0.5
 Contrast: implicit minus control within task; 95% CI from a bootstrap that
 resamples sources (6 responses share a source, so rows aren't independent).
 """
@@ -77,7 +77,7 @@ def lettuce_sent_flag(u, rows):
     return int(any(overlaps(s, e, u["sent_start"], u["sent_end"]) for s, e, _ in pred))
 
 
-def hhem_flag(u, rows):
+def score_flag(u, rows):
     score = rows.get(f'{u["response_id"]}:{u["sent_start"]}')
     if score is None or not u["pure"]:
         return None
@@ -123,13 +123,16 @@ def main():
 
     lettuce = {r["response_id"]: r["pred"] for r in read_jsonl(RES / "lettuce.jsonl")}
     hhem = {r["key"]: r["score"] for r in read_jsonl(RES / "hhem.jsonl")}
+    minicheck = {r["key"]: r["score"] for r in read_jsonl(RES / "minicheck.jsonl")}
 
     all_rows = []
     if lettuce:
         all_rows += summarise("lettuce_span_hit", outcomes(units, lettuce, lettuce_span_hit))
         all_rows += summarise("lettuce_sentence_flag", outcomes(units, lettuce, lettuce_sent_flag))
     if hhem:
-        all_rows += summarise("hhem_sentence_flag", outcomes(units, hhem, hhem_flag))
+        all_rows += summarise("hhem_sentence_flag", outcomes(units, hhem, score_flag))
+    if minicheck:
+        all_rows += summarise("minicheck_sentence_flag", outcomes(units, minicheck, score_flag))
 
     # Secondary 1: Data2txt Subtle Baseless only (same label type on both sides).
     subtle = [u for u in units if u["group"] == "clean" or
@@ -140,7 +143,10 @@ def main():
                               outcomes(subtle, lettuce, lettuce_span_hit), only_d2t)
     if hhem:
         all_rows += summarise("hhem_sentence_flag|d2t_subtle",
-                              outcomes(subtle, hhem, hhem_flag), only_d2t)
+                              outcomes(subtle, hhem, score_flag), only_d2t)
+    if minicheck:
+        all_rows += summarise("minicheck_sentence_flag|d2t_subtle",
+                              outcomes(subtle, minicheck, score_flag), only_d2t)
 
     # Secondary 2: span length bins (chars), implicit vs control per task.
     bins = [(0, 30), (30, 60), (60, 10_000)]
@@ -150,7 +156,10 @@ def main():
         if lettuce:
             all_rows += summarise(f"lettuce_span_hit|{tag}", outcomes(sub, lettuce, lettuce_span_hit))
         if hhem:
-            all_rows += summarise(f"hhem_sentence_flag|{tag}", outcomes(sub, hhem, hhem_flag))
+            all_rows += summarise(f"hhem_sentence_flag|{tag}", outcomes(sub, hhem, score_flag))
+        if minicheck:
+            all_rows += summarise(f"minicheck_sentence_flag|{tag}",
+                                  outcomes(sub, minicheck, score_flag))
 
     (RES / "summary.json").write_text(json.dumps(all_rows, indent=1))
     lines = ["| metric | task | implicit | control | clean | implicit − control [95% CI] |",

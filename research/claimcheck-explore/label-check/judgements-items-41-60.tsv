@@ -1,0 +1,21 @@
+item	response_id	task	verdict	confidence	reference_url	reason
+41	6358	Data2txt	GENERIC	high	-	Subjective ambience filler; no checkable fact (reviews mention friendly service but nothing about the setting).
+42	11399	Data2txt	TRUE	medium	https://pardallcenter.as.ucsb.edu/?p=170	Source gives an Embarcadero Del Norte address in Isla Vista; UCSB directory shows that block is IV's core commercial strip; "heart of" is vague but consistent.
+43	9734	Data2txt	IN_SOURCE	low	-	Borderline (hedged, could be GENERIC): reviews include a self-described local repeat customer, a visiting couple who stop each time they pass, and staff saying they were too busy; popularity is a mild inference.
+44	5860	Data2txt	TRUE	medium	https://aclanthology.org/2024.acl-long.651	Source does not name Yelp, but RAGTruth data-to-text inputs come from the Yelp Open Dataset, so the 4.0 rating is a Yelp rating (as of that snapshot).
+45	6527	Data2txt	GENERIC	low	-	Evaluative summary with no outside-checkable fact; conflicts with the source (two of three reviews are 1-star, business rating 3.0) and the cramped/cluttered premise is itself unsupported, so implicit_true is doubtful.
+46	10895	Data2txt	IN_SOURCE	medium	-	Paraphrases review praise of the patio (reviewers call it stunning, lovely and beautiful, with lights, trees and fire pits).
+47	8716	Data2txt	GENERIC	medium	-	Subjective descriptor; response attributes it to customers but no review mentions a cozy atmosphere and Ambience is null (reviewers ate at the neighbouring brewery), so implicit_true is doubtful.
+48	10847	Data2txt	GENERIC	high	-	Promotional filler about the outdoor seating; nothing checkable (outdoor seating and views are in source).
+49	11639	Data2txt	GENERIC	high	-	Opinion/marketing phrase with no checkable fact (a review also says the place closed for good).
+50	11272	Data2txt	TRUE	low	https://www.toasttab.com/local/order/gandolfos-omaha	Not in source; chain-level evidence only: another Gandolfo's New York Deli location's ordering menu lists salads; the Santa Barbara store's own menu could not be confirmed.
+51	10421	Data2txt	TRUE	medium	https://santabarbaraca.com/businesses/costa-kitchen-and-bar	Not in source; Visit Santa Barbara listing describes Costa's menu as "Fresh, local, and full of flavor"; current description may postdate the data.
+52	10000	Data2txt	UNVERIFIABLE	medium	-	Source only says the shop has a wide variety of bagels and mentions a sun-dried tomato one; these are common flavours but no menu for this specific (likely closed) shop was found.
+53	5752	Data2txt	TRUE	high	https://aclanthology.org/2024.acl-long.651	Reviews are not labelled Yelp in the source, but the RAGTruth paper states the data-to-text businesses and reviews come from the Yelp Open Dataset.
+54	9899	Data2txt	UNVERIFIABLE	low	-	Address is on upper De La Vina (93105), which nearby listings place in North State/Upper State rather than downtown, but no page directly locates this address; "heart of" is vague location puffery.
+55	9488	Data2txt	GENERIC	high	-	Subjective filler; one review praises the atmosphere and Ambience is classy, but cozy is not a checkable fact.
+56	11660	Data2txt	TRUE	high	https://www.wendys.com/quality-food	Source only lists Fast Food/Burgers; Wendy's official site confirms fries, salads and nuggets on the chain menu.
+57	8356	Data2txt	UNVERIFIABLE	medium	-	Source categories list pizza, sandwiches and bubble tea but not salads; no menu for this small Goleta business was found.
+58	7810	Data2txt	IN_SOURCE	medium	-	Reviews list menudo, chilaquiles, enchiladas, an asada quesadilla, house salsa and hand-made tortillas, i.e. traditional Mexican dishes (the response's fish and chips example, taken from a category, is a separate mislabel).
+59	11014	Data2txt	GENERIC	medium	-	Vibe descriptor; laid-back paraphrases Ambience casual and a review's mention of a good locals scene hints at lively, but no checkable fact.
+60	8292	Data2txt	IN_SOURCE	high	-	Direct paraphrase of reviews that describe the lounge as chill and lax.
