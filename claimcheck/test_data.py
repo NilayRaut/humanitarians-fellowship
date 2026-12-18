@@ -41,3 +41,14 @@ def test_span_purity_excludes_sentences_with_other_spans():
     r = {"id": "1", "source_id": "s", "labels": labs, "response": text}
     units = span_units([r], {"s": {"task_type": "QA"}})
     assert len(units) == 1 and units[0]["group"] == "implicit" and units[0]["pure"] is False
+
+
+def test_auroc_matches_hand_count():
+    import importlib.util
+    import pathlib
+    p = pathlib.Path(__file__).resolve().parent.parent / "scripts" / "analyze_claimcheck_explore.py"
+    spec = importlib.util.spec_from_file_location("an", p)
+    an = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(an)
+    # pairs (pos > neg): 0.9>0.1, 0.9>0.5, 0.5=0.5 (half), 0.5>0.1 -> 3.5 of 4
+    assert an.auroc([0.9, 0.5], [0.1, 0.5]) == 3.5 / 4

@@ -11,15 +11,32 @@ The built-in examples are made up for the demo. They include a "true but not
 in the source" sentence, the grey zone this project studies: the two
 checkers don't have to agree on it.
 """
+import re
 import sys
 from pathlib import Path
 
 import gradio as gr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from claimcheck.data import sentence_bounds  # noqa: E402
-
 _models = {}
+# Don't end a sentence after these (lower-cased, trailing dot included).
+ABBREV = {"a.m.", "p.m.", "e.g.", "i.e.", "mr.", "mrs.", "ms.", "dr.", "st.", "u.s.",
+          "vs.", "etc.", "inc.", "no.", "approx."}
+
+
+def sentences(text):
+    """Split at . ! ? + whitespace (or newlines), but not after a known abbreviation."""
+    out, start = [], 0
+    for m in re.finditer(r"(?<=[.!?])\s+|\n+", text):
+        last_word = text[start:m.start()].split()[-1:] or [""]
+        if last_word[0].lower() in ABBREV:
+            continue
+        if text[start:m.start()].strip():
+            out.append(text[start:m.start()].strip())
+        start = m.end()
+    if text[start:].strip():
+        out.append(text[start:].strip())
+    return out
 
 
 def models():
@@ -50,7 +67,7 @@ def check(source, question, answer):
     if pos < len(answer):
         pieces.append((answer[pos:], None))
 
-    sents = [answer[s:e].strip() for s, e in sentence_bounds(answer)]
+    sents = sentences(answer)
     scores = hhem.scores([(source, s) for s in sents])
     table = [[s, round(p, 3), "flagged" if p < 0.5 else "supported"] for s, p in zip(sents, scores)]
     return pieces, table

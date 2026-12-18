@@ -53,6 +53,20 @@ def boot_rate(a, seed=0):
     return vals[int(0.025 * B)], vals[int(0.975 * B)]
 
 
+def auroc(pos, neg):
+    """Mann-Whitney AUROC: share of (pos, neg) pairs where pos > neg (ties count half)."""
+    allv = sorted([(v, 1) for v in pos] + [(v, 0) for v in neg])
+    rank_sum, i = 0.0, 0
+    while i < len(allv):
+        j = i
+        while j < len(allv) and allv[j][0] == allv[i][0]:
+            j += 1
+        avg_rank = (i + j + 1) / 2  # ranks are 1-based; ties share the average rank
+        rank_sum += avg_rank * sum(lab for _, lab in allv[i:j])
+        i = j
+    return (rank_sum - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))
+
+
 def outcomes(units, checker_rows, metric):
     """Return {(task, group): {source_id: [outcome, ...]}} for one metric."""
     out = defaultdict(lambda: defaultdict(list))
@@ -121,6 +135,13 @@ def main():
     for u in units:
         u["source_id"] = src_of[u["response_id"]]
 
+    # Sensitivity: the simple splitter makes short fragments (list markers, "a.m."),
+    # mostly in the clean QA baseline. Mark them so the clean rate can be re-read
+    # without them.
+    text_of = {r["id"]: r["response"] for r in responses}
+    for u in units:
+        u["fragment"] = len(text_of[u["response_id"]][u["sent_start"]:u["sent_end"]].split()) < 4
+
     lettuce = {r["response_id"]: r["pred"] for r in read_jsonl(RES / "lettuce.jsonl")}
     hhem = {r["key"]: r["score"] for r in read_jsonl(RES / "hhem.jsonl")}
     minicheck = {r["key"]: r["score"] for r in read_jsonl(RES / "minicheck.jsonl")}
@@ -133,6 +154,17 @@ def main():
         all_rows += summarise("hhem_sentence_flag", outcomes(units, hhem, score_flag))
     if minicheck:
         all_rows += summarise("minicheck_sentence_flag", outcomes(units, minicheck, score_flag))
+
+    # Sensitivity: drop fragment sentences everywhere (mainly changes the clean baseline).
+    nofrag = [u for u in units if not u["fragment"]]
+    if lettuce:
+        all_rows += summarise("lettuce_sentence_flag|no_fragments",
+                              outcomes(nofrag, lettuce, lettuce_sent_flag))
+    if hhem:
+        all_rows += summarise("hhem_sentence_flag|no_fragments", outcomes(nofrag, hhem, score_flag))
+    if minicheck:
+        all_rows += summarise("minicheck_sentence_flag|no_fragments",
+                              outcomes(nofrag, minicheck, score_flag))
 
     # Secondary 1: Data2txt Subtle Baseless only (same label type on both sides).
     subtle = [u for u in units if u["group"] == "clean" or
@@ -160,6 +192,22 @@ def main():
         if minicheck:
             all_rows += summarise(f"minicheck_sentence_flag|{tag}",
                                   outcomes(sub, minicheck, score_flag))
+
+    # Secondary 3 (added after PREDICTIONS-claude.md, so exploratory): threshold-free
+    # AUROC = P(a random implicit sentence gets a HIGHER support score than a random
+    # control sentence). 0.5 = no difference; >0.5 = implicit looks more supported.
+    auroc_rows = []
+    for name, scores in (("hhem", hhem), ("minicheck", minicheck)):
+        for task in TASKS:
+            got = {g: [scores[k] for k in {f'{u["response_id"]}:{u["sent_start"]}'
+                                           for u in units if u["pure"] and u["task"] == task
+                                           and u["group"] == g} if k in scores]
+                   for g in ("implicit", "control", "clean")}
+            if got["implicit"] and got["control"]:
+                auroc_rows.append({"checker": name, "task": task,
+                                   "auroc_implicit_vs_control": auroc(got["implicit"], got["control"]),
+                                   "mean_support": {g: sum(v) / len(v) for g, v in got.items() if v}})
+    (RES / "auroc.json").write_text(json.dumps(auroc_rows, indent=1))
 
     (RES / "summary.json").write_text(json.dumps(all_rows, indent=1))
     lines = ["| metric | task | implicit | control | clean | implicit − control [95% CI] |",
