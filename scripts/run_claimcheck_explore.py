@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from claimcheck.data import context_text, load_train, select_units  # noqa: E402
+from claimcheck.data import context_text, load_train, select_units, subtle_extra_units  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "research" / "claimcheck-explore" / "results"
 
@@ -19,6 +19,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("checker", choices=["lettuce", "hhem", "minicheck"])
 ap.add_argument("--per-cell", type=int, default=None,
                 help="sentence checkers: cap each (task, group) cell at N units, seed 0")
+ap.add_argument("--subtle-extra", action="store_true",
+                help="post-hoc: score QA/Summary Subtle non-implicit controls into <checker>-subtle-extra.jsonl")
 ap.add_argument("--limit", type=int, default=None, help="stop after N new items (timing)")
 args = ap.parse_args()
 
@@ -26,6 +28,9 @@ responses, sources = load_train()
 by_id = {r["id"]: r for r in responses}
 units = select_units(responses, sources)
 out_path = OUT / f"{args.checker}.jsonl"
+if args.subtle_extra:
+    units = subtle_extra_units(responses, sources)
+    out_path = OUT / f"{args.checker}-subtle-extra.jsonl"
 done = set()
 if out_path.exists():
     done = {json.loads(l)["key"] for l in out_path.open()}

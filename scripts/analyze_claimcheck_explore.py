@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from claimcheck.data import load_train, overlaps, select_units  # noqa: E402
+from claimcheck.data import load_train, overlaps, select_units, subtle_extra_units  # noqa: E402
 
 RES = Path(__file__).resolve().parent.parent / "research" / "claimcheck-explore" / "results"
 TASKS = ("QA", "Summary", "Data2txt")
@@ -192,6 +192,31 @@ def main():
         if minicheck:
             all_rows += summarise(f"minicheck_sentence_flag|{tag}",
                                   outcomes(sub, minicheck, score_flag))
+
+    # Secondary 4 (post-hoc, added after the main results): Subtle Baseless only in
+    # QA and Summary. Implicit = Subtle implicit spans from the main run; control =
+    # every Subtle non-implicit span in QA/Summary (scored into *-subtle-extra.jsonl).
+    extra = subtle_extra_units(responses, sources)
+    for u in extra:
+        u["source_id"] = src_of[u["response_id"]]
+        u["fragment"] = False
+    subtle_qs = [u for u in units if u["task"] in ("QA", "Summary") and
+                 u["label_type"] == "Subtle Baseless Info" and u["group"] == "implicit"] + extra
+    only_qs = lambda task, cells: cells if task in ("QA", "Summary") else None  # noqa: E731
+    lx = {**lettuce, **{r["response_id"]: r["pred"]
+                        for r in read_jsonl(RES / "lettuce-subtle-extra.jsonl")}}
+    hx = {**hhem, **{r["key"]: r["score"] for r in read_jsonl(RES / "hhem-subtle-extra.jsonl")}}
+    mx = {**minicheck, **{r["key"]: r["score"]
+                          for r in read_jsonl(RES / "minicheck-subtle-extra.jsonl")}}
+    if lettuce:
+        all_rows += summarise("lettuce_span_hit|subtle_only_posthoc",
+                              outcomes(subtle_qs, lx, lettuce_span_hit), only_qs)
+    if hhem:
+        all_rows += summarise("hhem_sentence_flag|subtle_only_posthoc",
+                              outcomes(subtle_qs, hx, score_flag), only_qs)
+    if minicheck:
+        all_rows += summarise("minicheck_sentence_flag|subtle_only_posthoc",
+                              outcomes(subtle_qs, mx, score_flag), only_qs)
 
     # Secondary 3 (added after PREDICTIONS-claude.md, so exploratory): threshold-free
     # AUROC = P(a random implicit sentence gets a HIGHER support score than a random

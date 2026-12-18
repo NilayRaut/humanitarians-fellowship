@@ -136,3 +136,12 @@ def select_units(responses, sources, seed=0):
                        and id(u) not in ids]
         chosen += picked
     return chosen + clean_sentence_units(responses, sources, per_task=300, seed=seed)
+
+
+def subtle_extra_units(responses, sources):
+    """Post-hoc (added after the main results): every Subtle Baseless span NOT flagged
+    implicit_true in QA and Summary. These are the only label-type-matched controls
+    there (84 spans in train), so the subtlety confound can be looked at directly."""
+    return [u for u in span_units(responses, sources)
+            if u["task"] in ("QA", "Summary") and u["group"] == "control"
+            and u["label_type"] == "Subtle Baseless Info"]

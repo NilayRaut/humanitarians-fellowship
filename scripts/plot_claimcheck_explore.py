@@ -63,10 +63,12 @@ def flag_rates():
         ax.set_title(title, color=TEXT, fontsize=10)
         ax.set_ylim(0, 100)
     axes[0][0].set_ylabel("% of sentences flagged as unsupported", color=TEXT)
-    axes[0][0].legend(frameon=False, loc="upper left", fontsize=8, labelcolor=TEXT)
-    fig.suptitle("How often each checker flags the sentence (RAGTruth train; bars = 95% CI)",
-                 color=TEXT, fontsize=11)
-    fig.tight_layout()
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, loc="lower center", ncol=3, fontsize=9,
+               labelcolor=TEXT)
+    fig.suptitle("How often each checker flags the sentence (RAGTruth train; whiskers = 95% CI;"
+                 " LettuceDetect's clean rate is ~0%)", color=TEXT, fontsize=11)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(FIG / "flag-rates.png", dpi=160)
 
 
