@@ -42,7 +42,36 @@ RAGTruth labels some hallucination spans `implicit_true`: "correct, but not in t
 <!-- PART1 -->
 
 ## Part 2: are the `implicit_true` labels right? (AI-judged, 60 train spans)
-<!-- PART2 -->
+**Method** (`label-check/CODEBOOK.md`, committed before any judging):
+- **Sample.** 20 train `implicit_true` Baseless spans per task, seed 0.
+- **Verdicts.** Each span gets one of: TRUE, FALSE, IN_SOURCE (the source does say it, or it follows directly), GENERIC (no checkable fact), UNVERIFIABLE.
+- **Raters.** Two independent AI raters, each a Claude research agent with web search. Rater 2 never saw rater 1's verdicts. TRUE and FALSE needed a reference URL.
+- **Agreement.** 56 of 60 (Cohen's κ 0.91). Both raters are the same model, so this is an **upper bound** on reliability, not a human-agreement figure.
+- **Resolving disagreements.** A span counts as TRUE only if both raters said TRUE (`scripts/label_check_agreement.py`).
+
+![label check](figures/label-check.png)
+
+| Resolved verdict | QA | Summary | Data2txt | All 60 (Wilson 95% CI) |
+|---|---|---|---|---|
+| TRUE (label right) | 11 | 9 | 4 | **24 (40%, 29–53%)** |
+| GENERIC (nothing to check) | 5 | 3 | 7 | 15 (25%, 16–37%) |
+| IN_SOURCE (the source does support it) | 3 | 2 | 4 | 9 (15%, 8–26%) |
+| FALSE | 0 | 5 | 0 | 5 (8%, 4–18%) |
+| UNVERIFIABLE | 1 | 1 | 5 | 7 |
+
+**What it shows:**
+- **"True but not in the source" holds for only about 40% of these spans.** The rest are filler with nothing to check, content the source actually supports, things that can't be checked (mostly specific Yelp businesses), or false.
+- **The FALSE cases are all news summaries, and they come in two kinds:**
+  - **Plain errors the source's own dates rule out.** Both raters agreed, with high confidence. One span dates a 2014 detention to "April 2013". Another dates a January 2015 drone strike to "early 2012" and credits the estimate to the wrong source.
+  - **Anachronisms: true today, false when the article was written.** In an April 2015 article, one span says "now known as Caitlyn" (the name was first used publicly on 2015-06-01). Another mentions "Russia's military intervention in Syria" (it began 2015-09-30).
+  - So annotators seem to have judged "true" with hindsight. "True" needs a date.
+- **Data2txt `implicit_true` is mostly not about truth.** Only 4 of 20 are checkable and true. 7 are filler ("cozy", "hidden gem") and 4 paraphrase the reviews.
+- **The codebook had a gap.** Two Data2txt spans arguably *contradict* the source (a "positive experience" over mostly 1-star reviews; "customers praised a cozy atmosphere" that no review mentions). There was no verdict for that, so both were recorded as GENERIC.
+
+**For the 101-span test audit** (suggestions for Nilay to accept or drop):
+- Add IN_SOURCE and GENERIC categories next to true / false / unverifiable.
+- Add a "contradicted by the source" category.
+- Fix the date at which truth is judged: the article's date, not today's.
 
 ## Part 3: findings from reading the checkers' code and cards
 These change how anyone should read RAGTruth numbers for these checkers.
