@@ -46,3 +46,53 @@ class MiniCheckFT5:
         pred_label, raw_prob, _, _ = self.model.score(docs=[d for d, _ in pairs],
                                                       claims=[c for _, c in pairs])
         return [float(x) for x in raw_prob]
+
+
+class FactCG:
+    """FactCG-DeBERTa-v3-Large (NAACL 2025; not trained on RAGTruth).
+
+    Re-implements the authors' inference (github.com/derenlei/FactCG,
+    factcg/inference.py) instead of importing it: split the document into
+    nltk sentences, pack them into chunks of <= 550 nltk word tokens, wrap each
+    (chunk, claim) in their yes/no prompt, take softmax(logits)[:, 1] as the
+    support probability, and keep the max over chunks.
+    """
+    TEMPLATE = ("{text_a}\n\nChoose your answer: based on the paragraph above can we conclude "
+                "that \"{text_b}\"?\n\nOPTIONS:\n- Yes\n- No\nI think the answer is ")
+
+    def __init__(self, path="yaxili96/FactCG-DeBERTa-v3-Large"):
+        # torch 2.16 dropped torch.jit.script, which transformers 4.57's DeBERTa code
+        # still uses as a decorator. A no-op decorator keeps the maths identical.
+        if not hasattr(torch.jit, "script"):
+            torch.jit.script = lambda fn: fn
+        from transformers import AutoConfig, AutoModelForSequenceClassification, AutoTokenizer
+        config = AutoConfig.from_pretrained(path, num_labels=2, finetuning_task="text-classification")
+        config.problem_type = "single_label_classification"
+        self.tok = AutoTokenizer.from_pretrained(path, use_fast=True)
+        self.model = AutoModelForSequenceClassification.from_pretrained(path, config=config).eval()
+
+    @staticmethod
+    def chunks(doc, max_tokens=550):
+        from nltk.tokenize import sent_tokenize, word_tokenize
+        out, cur, n = [], [], 0
+        for s in sent_tokenize(doc):
+            k = len(word_tokenize(s))
+            if cur and n + k > max_tokens:
+                out.append("\n".join(cur))
+                cur, n = [], 0
+            cur.append(s)
+            n += k
+        if cur:
+            out.append("\n".join(cur))
+        return out
+
+    def scores(self, pairs):
+        res = []
+        for doc, claim in pairs:
+            texts = [self.TEMPLATE.format(text_a=c, text_b=claim) for c in self.chunks(doc)]
+            enc = self.tok(texts, truncation=True, max_length=2048, padding="longest",
+                           return_tensors="pt")
+            with torch.no_grad():
+                probs = torch.softmax(self.model(**enc).logits, dim=-1)[:, 1]
+            res.append(float(probs.max()))
+        return res

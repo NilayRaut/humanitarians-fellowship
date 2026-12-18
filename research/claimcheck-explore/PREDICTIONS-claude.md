@@ -50,3 +50,8 @@ A detector-training audit (`detector-audit.md`) changed which checkers count as 
   - AUROC
   - the Subtle-only contrast (`*-subtle-extra.jsonl`)
   - the same-units test of P-E (`results/pe_same_units.json`)
+
+## Amendment 2 (2026-12-18 ~03:15, before the FactCG run; the results for the other three checkers are known)
+- **Second RAGTruth-free checker:** FactCG-DeBERTa-v3-L. Because the other results are already known, this is a **robustness check, not a fresh prediction test**.
+- **Scope, fixed now.** CPU time is about 7.5 s per item, so FactCG scores only the implicit and control cells in QA and Summary (591 sentences). These are exactly the sentences MiniCheck scored, from the same seed-0, 150-per-cell sample. Same 0.5 threshold.
+- **What counts as replicating P-A:** FactCG's implicit-minus-control gap is at least 10 points in both QA and Summary.
