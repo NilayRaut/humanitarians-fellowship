@@ -106,7 +106,11 @@
 - **Spot check.** Six verdicts were re-checked by Claude, and all six agree (VERIFICATION step 5).
 
 ## 5.3 Controlled true-vs-false swap (train)
-`[PLACEHOLDER: fill from research/swap-control/README.md on branch feat/swap-control once reviewed. The plan and predictions are pre-registered there (commit cf018a9). If the yield gate (60 usable pairs) failed, report the yield as the result.]`
+[`research/swap-control/`, branch `feat/swap-control`: plan cf018a9, result 2f0e134; AI-built, not reviewed by Nilay]
+- **Design.** Hold the sentence fixed and swap one fact from true to false. Pre-registered rule, codebook, gate (60 usable pairs) and predictions.
+- **Yield.** 85 QA/Summary train candidates gave 34 confirmed-true originals (40%, 30–51%) and **29 usable pairs** (QA 7, Summary 22).
+- **Outcome.** Under the gate, so no checker was scored and the predictions stay untested. On RAGTruth's natural data the controlled comparison can't be run at a useful size; a purpose-built set (e.g. the WiCE E′ pilot) is needed.
+- `[Nilay: decide whether this is a result section or a footnote motivating E′.]`
 
 ## 5.4 Test-split audit
 `[PLACEHOLDER: Nilay's blind hand audit of the 101 test implicit_true spans has not happened. No numbers. Planned: codebook with IN_SOURCE, GENERIC and contradicted-by-source verdicts, truth judged as of the source's date, a self-agreement re-check on a 30-span subset.]`
