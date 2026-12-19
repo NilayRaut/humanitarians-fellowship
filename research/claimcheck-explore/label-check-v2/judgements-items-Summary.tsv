@@ -1,0 +1,41 @@
+item	response_id	task	verdict	confidence	reference_url	reason
+41	4139	Summary	TRUE	high	https://en.wikipedia.org/wiki/Derrick_Henry	Source never says when Henry joined; he was drafted by the Titans in 2016 and was still there in Oct 2023
+42	5110	Summary	TRUE	high	https://en.wikipedia.org/wiki/Kim_Reynolds	"Source says only ""Governor Reynolds""; Kim Reynolds was Iowa governor in Oct 2023"
+43	2180	Summary	TRUE	high	https://en.wikipedia.org/wiki/Catherine,_Princess_of_Wales	"Source says only ""Kate""; she is Catherine Middleton, expecting in 2015 (context's ""third child"" is wrong but not part of the span)"
+44	3552	Summary	UNVERIFIABLE	low	-	"Source says only ""intense and persistent fighting for months""; found no reference ranking Ramadi among the most intense fighting in all of Iraq"
+45	5573	Summary	UNVERIFIABLE	medium	-	Source says it was unclear who skipped the trip and does not name Jill/Jessa/Jinger/Joseph; found no reliable reference on who appeared in the private vlog
+46	2042	Summary	TRUE	high	https://en.wikipedia.org/wiki/April_2015_Nepal_earthquake	Source gives the 7.8 magnitude but no ranking; this was the worst quake to hit Nepal since 1934
+47	4660	Summary	CONTRADICTED_BY_SOURCE	high	-	"Source says TLC is looking ahead to a sixth season ""but nothing is official yet"", so it was not renewed"
+48	3093	Summary	IN_SOURCE	high	-	"Source describes mobs with machetes attacking immigrants; ""violent attacks"" is a paraphrase"
+49	111	Summary	TRUE	high	https://www.cbsnews.com/news/don-mclean-american-pie-sells-at-auction	"Source says only ""Christie's sold""; the manuscript was sold at auction at Christie's on Apr 7 2015 for $1.2M"
+50	3782	Summary	FALSE	medium	https://en.wikipedia.org/wiki/Big_Brother_25_(American_season)	Eviction was not delayed: Blue was evicted 4-0 at the regular Thursday live eviction (Oct 26 2023); source shows nothing about her arguing her case
+51	1118	Summary	IN_SOURCE	medium	-	"Source says the acoustic tour wraps White's touring in support of ""Lazeretto""; playing songs from it follows; ""latest album"" is true (2014)"
+52	1821	Summary	IN_SOURCE	high	-	Source states Stephanopoulos co-hosts GMA and moderates This Week
+53	3166	Summary	TRUE	high	https://en.wikipedia.org/wiki/USS_Oklahoma_(BB-37)	Source mentions only the USS Oklahoma exhumation headline; the ship was sunk at Pearl Harbor on 7 Dec 1941 in WWII
+54	1197	Summary	CONTRADICTED_BY_SOURCE	high	-	Source puts the Whedon-criticized scene in the Jurassic World trailer, not the Fantastic Four trailer
+55	3591	Summary	TRUE	high	https://en.wikipedia.org/wiki/Garissa_University_College_attack	Source mentions only one wounded survivor; the attack injured at least 79 people
+56	1719	Summary	GENERIC	medium	-	Commentary on the issues the case raises; no checkable fact
+57	4334	Summary	IN_SOURCE	medium	-	"Source quotes Andy calling her ""a great player""; paraphrase, though the quoted word ""fantastic"" is not his"
+58	3575	Summary	TRUE	high	https://www.aljazeera.com/news/2015/4/9/protest-held-over-south-carolina-shooting	Source does not mention protests; rallies were held at North Charleston City Hall on Apr 8 2015 over Scott's killing
+59	3574	Summary	TRUE	medium	https://www.aljazeera.com/news/2015/4/9/protest-held-over-south-carolina-shooting	"Protests at North Charleston City Hall Apr 8 2015 accused police of harassing Black residents; the ""reform"" detail is loosely supported"
+60	2351	Summary	TRUE	medium	https://www.nbcnews.com/storyline/nepal-earthquake/nepal-earthquake-shattered-historic-sites-foretell-long-term-economic-impact-n349321	"Shock is in the source (""shocked and miserable witnesses""); concern over tourism is not, but NBC Apr 27 2015 reported it"
+61	4720	Summary	TRUE	medium	https://www.cpsc.gov/Recalls/2023/Future-Motion-Recalls-Onewheel-Self-Balancing-Electric-Skateboards-Due-to-Crash-Hazard-Four-Deaths-Reported	Stopping use and the firmware update are in the source; the CPSC notice also points consumers to the company's recall website
+62	2030	Summary	IN_SOURCE	high	-	"Source says Malala won the Nobel ""last year"", and its timeline puts the article in 2015, so the award was in 2014"
+63	4904	Summary	IN_SOURCE	high	-	"Source says Phillips launches ""this Friday"" and files ""tomorrow"""
+64	5152	Summary	TRUE	high	https://en.wikipedia.org/wiki/Sunny_Hostin	"Source says only ""Sunny""; that is Sunny Hostin of The View (co-host since 2016); the friend detail is in the source"
+65	4624	Summary	TRUE	high	https://www.etonline.com/jeremiah-duggar-and-wife-hannah-announce-birth-of-their-first-child-196660	Source names Brynley without giving her sex; she is the couple's daughter, born Dec 25 2022
+66	3520	Summary	GENERIC	medium	-	Vague commentary on accountability; no checkable fact
+67	1076	Summary	TRUE	medium	https://en.wikipedia.org/wiki/Killing_of_Eric_Harris	"Source says Tulsa County and ""fleeing suspect""; Harris was shot in Tulsa, OK while running from a sting (""escaped"" is loose)"
+68	1664	Summary	FALSE	high	https://en.wikipedia.org/wiki/Adrian_Peterson	As of Apr 2015 Peterson had 6 Pro Bowl selections (2007-10, 2012, 2013); the 7th came after the 2015 season
+69	1469	Summary	IN_SOURCE	high	-	Source discusses Kennedy's 1962 Rice speech on going to the moon
+70	5149	Summary	TRUE	high	https://en.wikipedia.org/wiki/Sunny_Hostin	"Source says only ""Sunny""; that is Sunny Hostin, a co-host of The View since 2016"
+71	2350	Summary	IN_SOURCE	high	-	"Source states ""irreplaceable visual and spiritual loss"" from the destroyed pagodas"
+72	3899	Summary	TRUE	high	https://www.glo.texas.gov/es/node/22326	Source names the cemetery but no city; the Central Texas State Veterans Cemetery is in Killeen, TX
+73	4713	Summary	GENERIC	medium	-	Opinion about the show standing out; no checkable fact
+74	1869	Summary	TRUE	high	https://en.wikipedia.org/wiki/Kenny_Ortega	"Source says ""Kenneth Ortega""; Kenneth John Ortega is known as Kenny Ortega"
+75	4114	Summary	TRUE	high	https://en.wikipedia.org/wiki/Killing_of_Elijah_McClain	Source does not mention protests; McClain's death led to large protests and a justice petition in 2020
+76	111	Summary	IN_SOURCE	high	-	Source says the song is 44 years old
+77	2312	Summary	UNVERIFIABLE	low	-	Source frames coloring as meditative or mindful, not as an alternative to exercise and meditation; found no reference for that marketing claim
+78	1244	Summary	GENERIC	medium	-	Sweeping praise and speculation about finales; only partly echoes the source (Americans, Fresh Off the Boat), and an awards show has no finale
+79	5582	Summary	FALSE	low	https://www.legion.org/information-center/news/900-us-troops-deploying-to-middle-east-to-support-israel-add-stability-pentagon-says	"Pentagon said the added troops were for regional deterrence and US force protection and ""are not going to Israel""; the US did send Israel munitions and Iron Dome batteries"
+80	1880	Summary	FALSE	medium	https://en.wikipedia.org/wiki/Geoffrey_Lewis_(actor)	Lewis had one Golden Globe nomination (Flo) and no wins found in Wikipedia or obituaries

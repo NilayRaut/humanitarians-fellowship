@@ -1,15 +1,18 @@
 """Compare the two AI raters on the 60-span label check.
 
-Usage: python scripts/label_check_agreement.py
+Usage: python scripts/label_check_agreement.py [--dir label-check-v2]
 Reads label-check/judgements-items-*.tsv (rater 1) and rater2-items-*.tsv
 (rater 2). Prints verdict counts, raw agreement, Cohen's kappa, the
 disagreements, and the counts after resolving disagreements conservatively.
 """
+import argparse
 import csv
 from collections import Counter
 from pathlib import Path
 
-D = Path(__file__).resolve().parent.parent / "research" / "claimcheck-explore" / "label-check"
+ap = argparse.ArgumentParser()
+ap.add_argument("--dir", default="label-check", help="folder under research/claimcheck-explore/")
+D = Path(__file__).resolve().parent.parent / "research" / "claimcheck-explore" / ap.parse_args().dir
 V = ["TRUE", "GENERIC", "IN_SOURCE", "FALSE", "UNVERIFIABLE"]
 
 
@@ -24,6 +27,8 @@ def read(pattern):
 r1, r2 = read("judgements-items-*.tsv"), read("rater2-items-*.tsv")
 items = sorted(set(r1) & set(r2))
 pairs = [(r1[i]["verdict"], r2[i]["verdict"]) for i in items]
+# v2 adds CONTRADICTED_BY_SOURCE; list any verdict beyond the v1 five so v1 output is unchanged.
+V = V + sorted({v for p in pairs for v in p} - set(V))
 n = len(pairs)
 agree = sum(a == b for a, b in pairs)
 # Cohen's kappa: (observed - chance agreement) / (1 - chance agreement)

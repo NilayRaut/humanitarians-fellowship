@@ -1,0 +1,41 @@
+item	response_id	task	verdict	confidence	reference_url	reason
+81	8926	Data2txt	UNVERIFIABLE	low	https://www.santabarbaraca.com/places-to-go/the-funk-zone/	[redacted 2026-12-19: overlapped a test implicit_true window in check_test_leak.py; removed unread]
+82	10492	Data2txt	IN_SOURCE	high	-	Reviews mention a veggie burger and a vegan tofu dish
+83	7108	Data2txt	IN_SOURCE	high	-	Review says 'great depth of flavor' and 'a bit oily'; paraphrase
+84	8694	Data2txt	IN_SOURCE	high	-	Reviews: phone order 'ready in ten minutes' and a 'quick meal'
+85	9743	Data2txt	IN_SOURCE	medium	-	Categories include Bakeries and Delis; review mentions tons of snacks and food that looked delicious
+86	10891	Data2txt	IN_SOURCE	medium	-	Reviews call it a cute restaurant with a stunning patio and calm, intimate atmosphere; paraphrase
+87	11355	Data2txt	UNVERIFIABLE	medium	-	No reference found on ownership of this short-lived 2014 private business; source says nothing about local ownership
+88	10557	Data2txt	GENERIC	medium	-	Price opinion; none of the source reviews mention price (one cites a buy-one-get-one deal), not a checkable fact
+89	11044	Data2txt	UNVERIFIABLE	low	https://santabarbaraca.com/businesses/sushi-teri/	1013 Bath St (93101) a few blocks from State St; no reference found placing it in the 'heart' of the city (vague claim)
+90	8705	Data2txt	GENERIC	medium	-	Subjective atmosphere descriptor; source ambience is classy/casual, no checkable fact
+91	6506	Data2txt	GENERIC	medium	-	Subjective descriptor 'upbeat'; no checkable fact
+92	9142	Data2txt	IN_SOURCE	medium	-	Pizza place; review calls it 'italian' pizza and references Ca'Dario downtown; pizza is Italian cuisine
+93	10491	Data2txt	IN_SOURCE	high	-	Categories list seafood, steakhouse, American, cocktail and wine bars
+94	9531	Data2txt	IN_SOURCE	medium	-	Reviewer has gone for 40+ years and says Don Q has endured; loyal base follows
+95	6599	Data2txt	TRUE	medium	https://wanderlog.com/place/details/3286276/judge-for-yourself-cafe	[redacted 2026-12-19: overlapped a test implicit_true window in check_test_leak.py; removed unread]
+96	11362	Data2txt	UNVERIFIABLE	low	https://www.noozhawk.com/042212_craig_allen_the_arlington_tavern_santa_barbara_restaurant/	2012 menu shows Caesar salad and entrees but no burgers or sandwiches found for this closed restaurant
+97	6881	Data2txt	GENERIC	medium	-	Subjective atmosphere descriptor; reviews mixed on friendliness
+98	9686	Data2txt	IN_SOURCE	high	-	business_stars 4.0 on a 5-point scale and review_info lists customer reviews
+99	8717	Data2txt	GENERIC	medium	-	'Authentic' is evaluative; source lists Argentine empanadas but authenticity is not checkable
+100	8699	Data2txt	IN_SOURCE	medium	-	Review says 'service here is always excellent'; friendly/attentive is a paraphrase
+101	9490	Data2txt	GENERIC	medium	-	Outdoor seating is in source; 'cozy' is subjective
+102	11039	Data2txt	TRUE	medium	https://www.independent.com/2013/09/13/press-room/	15 E Ortega is just off State St downtown, the bar district (reviews also reference State Street bars)
+103	6118	Data2txt	TRUE	low	https://www.independent.com/2019/03/25/daves-dogs-grill-from-cart-instant-classic/	Dave's Dogs menu (2019) has a chili dog with cheddar and a Chicago dog with relish; cart-era 2018 menu not confirmed
+104	9398	Data2txt	UNVERIFIABLE	low	https://www.allmenus.com/ca/santa-barbara/578409-rudys/menu/	A Rudy's burger exists at another location today and the chain began with burgers in 1976, but 811 State St menu c.2011-13 not found
+105	6310	Data2txt	FALSE	low	https://www.independent.com/2022/01/12/reunion-kitchen-drink-serving-shoreline-smiles/	Restaurant is beachside in the Cabrillo Pavilion on East Beach, not the city center (vague claim)
+106	8201	Data2txt	TRUE	medium	https://www.independent.com/2020/08/25/carpinteria-caterer-becomes-restaurant-at-rincon-beach-bar/	2020 menu had short ribs, pork belly, chicken and black bean veggie sliders
+107	10893	Data2txt	IN_SOURCE	high	-	Categories and reviews say it is a vegan restaurant, so vegetarian options follow
+108	10025	Data2txt	TRUE	medium	https://santabarbaraca.com/?p=899741	El Sitio is known for burritos (seven breakfast burrito varieties); source reviews mention tacos/torta only
+109	9885	Data2txt	GENERIC	medium	-	Subjective 'cozy setting'; reviews praise vibe but no checkable fact
+110	9819	Data2txt	IN_SOURCE	high	-	Review describes ordering Fettuccine Alfredo
+111	8717	Data2txt	GENERIC	high	-	Subjective praise 'charming eatery'
+112	10322	Data2txt	TRUE	high	https://www.tacobell.com/food/nachos/nachos-bellgrande-sc	Taco Bell's standard menu includes nachos (Nachos BellGrande); source mentions only a burrito
+113	7104	Data2txt	IN_SOURCE	medium	-	Review says restaurant was packed with customers and reviewer was a visitor staying overnight
+114	6896	Data2txt	GENERIC	medium	-	Hedged inference ('may be') from takeout and good-for-groups attributes
+115	9517	Data2txt	GENERIC	medium	-	'Cozy' is subjective; source ambience lists classy only
+116	7703	Data2txt	IN_SOURCE	medium	-	Reviews: 'hardy breakfast', 'tasty and hearty', well-filled omelette
+117	5846	Data2txt	IN_SOURCE	medium	-	Source: Chinese dumpling restaurant in Isla Vista with rush-hour crowds and praise near UCSB
+118	11309	Data2txt	TRUE	medium	https://www.downtownsb.org/go/santa-barbara-public-market	[redacted 2026-12-19: overlapped a test implicit_true window in check_test_leak.py; removed unread]
+119	7443	Data2txt	GENERIC	medium	-	'Cozy' is subjective; no checkable fact
+120	9735	Data2txt	GENERIC	medium	-	'Cozy atmosphere' is subjective; outdoor seating/WiFi are in source

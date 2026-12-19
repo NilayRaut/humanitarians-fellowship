@@ -1,0 +1,41 @@
+item	response_id	task	verdict	confidence	reference_url	reason
+1	13029	QA	IN_SOURCE	medium	-	"Expands ""TABS"" (stated in passage 3) to tablature; abbreviation expansion counts as derivable."
+2	16232	QA	IN_SOURCE	high	-	Passage 1 states that mediums can be added for luminosity or a matte/semi-matte finish.
+3	12340	QA	GENERIC	high	-	Hedging disclaimer with no checkable fact.
+4	13790	QA	GENERIC	medium	-	"Advice (""easiest way"" is opinion); the source gives a spin test instead, not cracking it open."
+5	12993	QA	IN_SOURCE	high	-	Acronym expansion of COPD, which the source names.
+6	15369	QA	TRUE	medium	https://extension.rutgers.edu/fs547/	Rutgers FS547 lists the steps as disease cycle, recognizing symptoms, and cultural practices (fungicides covered); current sheet is a 2025 revision.
+7	17780	QA	GENERIC	medium	-	Cautionary advice; container suggestions (grow-through pot, hanging basket) are recommendations, not checkable facts.
+8	14984	QA	GENERIC	medium	-	Hypothetical illustration of leverage; the source never gives the lemonade example's details; no specific checkable fact.
+9	15111	QA	GENERIC	low	-	Vague purpose filler; source's 2x4 check for high/low spots implies leveling, but no distinct fact.
+10	17192	QA	TRUE	medium	https://www.history.com/articles/industrial-revolution	History.com confirms poor housing, long hours/low wages, and transport and technological advances; medicine not confirmed there.
+11	14535	QA	GENERIC	high	-	Procedural instruction (fold clothes) with no checkable fact; falsely cites passage 3.
+12	13609	QA	IN_SOURCE	medium	-	"Passage 3 ends with ""Place in Microwave. Enjoy.""; removing and enjoying follows."
+13	12788	QA	GENERIC	high	-	Delicious is opinion; no checkable fact.
+14	15279	QA	GENERIC	medium	-	Generic rental-counter procedure; not in passage 1 as cited; no specific checkable fact.
+15	12099	QA	TRUE	high	https://nutritionsource.hsph.harvard.edu/what-should-you-eat/fats-and-cholesterol/types-of-fat/omega-3-fats/	"AMD and ""more"" are in passage 1; Harvard lists salmon, mackerel, tuna as high in EPA/DHA."
+16	14559	QA	TRUE	high	https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations	IRS: S corps may have no more than 100 shareholders (limit in place since 2004).
+17	14920	QA	TRUE	high	https://www.hiv.gov/hiv-basics/overview/about-hiv-and-aids/symptoms-of-hiv	HIV.gov says some people have no symptoms during early-stage HIV.
+18	16640	QA	GENERIC	medium	-	"Presentation advice; source mentions ""classic mistakes"" but lists none."
+19	11879	QA	IN_SOURCE	medium	-	Passages 2-3 say double cream whips well and makes thicker sauces.
+20	17444	QA	IN_SOURCE	high	-	Unit conversion of stated 350 F (about 177 C; 175 C is the conventional rounding).
+21	14967	QA	TRUE	medium	https://health.clevelandclinic.org/benefits-of-asparagus	Cleveland Clinic says asparagus has free-radical-fighting antioxidants; source lists vitamins A, C, E but not the antioxidant claim.
+22	13834	QA	FALSE	low	https://en.wikipedia.org/wiki/Design_rule_for_Camera_File_system	"DCIM is the camera/card folder, not a computer default; ""My Pictures"" part is correct for Windows."
+23	17638	QA	IN_SOURCE	high	-	Unit conversion of stated 9 C (48.2 F).
+24	13653	QA	GENERIC	medium	-	"Vague ""health benefits"" add-on; no specific checkable claim and not in source."
+25	16431	QA	IN_SOURCE	medium	-	24-29 C stated in passage 3 and converted; source gives it for the Caribbean generally, not Venezuela's coast.
+26	12878	QA	GENERIC	high	-	Filler instruction with no checkable fact.
+27	14043	QA	GENERIC	low	-	"Soft characterization; source's ""short notice"" loosely suggests urgency; no firm checkable fact."
+28	12101	QA	IN_SOURCE	high	-	Acronym expansion of AMD, which passage 1 names.
+29	12061	QA	TRUE	high	https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption	OpenStax: reabsorbed glucose, amino acids, ions return to circulation rather than being excreted.
+30	12084	QA	GENERIC	medium	-	"Trivial quantity word replacing ""the cubes""; no checkable fact."
+31	17168	QA	IN_SOURCE	medium	-	"First sentence paraphrases passage 3; ""bold color or unique design"" is added generic advice."
+32	15946	QA	TRUE	high	https://www.cdc.gov/meningitis/about/bacterial-meningitis.html	CDC: providers treat bacterial meningitis with antibiotics; consistent with passage 1 on viral cases.
+33	11897	QA	IN_SOURCE	medium	-	Kale named for calcium; source says greens have potassium and green leafy vegetables magnesium.
+34	14537	QA	GENERIC	high	-	Procedural filler with no checkable fact.
+35	17380	QA	TRUE	low	https://www.americastestkitchen.com/articles/8063-how-to-make-ghee	ATK describes simmering ghee's caramel-like aroma; span places it at the early foaming step, which is loose.
+36	13621	QA	IN_SOURCE	high	-	"Passage 3 says ""Link to the secretary of state""; website follows directly."
+37	14901	QA	IN_SOURCE	low	-	Passage 3 says the syrinx is the voice box; vocalization follows, though the response misattributes it to air sacs.
+38	17650	QA	GENERIC	high	-	Hedging disclaimer; no checkable fact.
+39	15830	QA	TRUE	medium	https://en.wikipedia.org/wiki/Sloppy_joe	"Wikipedia: sloppy joes are served on a hamburger bun; ""or toast"" not confirmed."
+40	13635	QA	GENERIC	high	-	Hedging advice; no checkable fact.

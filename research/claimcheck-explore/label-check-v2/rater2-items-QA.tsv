@@ -1,0 +1,41 @@
+item	response_id	task	verdict	confidence	reference_url	reason
+1	13029	QA	IN_SOURCE	medium	-	"Source says TABS; ""tablature"" is the expansion of the abbreviation tab (acronym-expansion rule)"
+2	16232	QA	IN_SOURCE	high	-	Passage 1 states mediums can be added to increase luminosity or give matte/semi-matte finish
+3	12340	QA	GENERIC	high	-	Hedging disclaimer with no checkable fact
+4	13790	QA	GENERIC	medium	-	"Advice/opinion (""easiest way"" is to crack the egg); not a checkable fact; source offers a spin test instead but does not rule this out"
+5	12993	QA	IN_SOURCE	high	-	Acronym expansion of COPD, which the source names
+6	15369	QA	TRUE	medium	https://extension.rutgers.edu/fs547/	Source gives only step 1; Rutgers FS547 lists step 2 identify symptoms and step 3 cultural practices plus preventive fungicides; no source date, judged as of today
+7	17780	QA	GENERIC	medium	-	"Container-growing advice and cautions; no main checkable fact (""grow-through pot"" suggestion is vague)"
+8	14984	QA	FALSE	low	https://www.foxbusiness.com/markets/5-ways-to-improve-return-on-equity	The cited lemonade-stand example (Motley Fool, syndicated) swaps equity for debt in the same business with unchanged operations, not debt funding more production; general mechanism is only conditionally true
+9	15111	QA	GENERIC	medium	-	"Purpose clause (""ensure a smooth finish"") with no checkable fact; loosely echoes source's check for high/low spots"
+10	17192	QA	TRUE	medium	https://www.history.com/topics/british-history/industrial-revolution	Poor working/living conditions and advances in transport and science are well documented; medicine not covered by the reference; no source date, judged as of today
+11	14535	QA	GENERIC	medium	-	Procedural laundry step (fold and put away) with no checkable fact
+12	13609	QA	IN_SOURCE	medium	-	"Passage 3 ends ""Place in Microwave. Enjoy.""; removing from microwave follows directly"
+13	12788	QA	GENERIC	high	-	"Opinion/filler (""delicious""); note none of the passages describe a spicy dish"
+14	15279	QA	TRUE	low	https://www.kayak.com/news/car-rental-pickup-tips/	Renters present license/ID and booking confirmation at the counter and get a rental agreement; keys not explicitly stated; generic procedure; no source date, judged as of today
+15	12099	QA	TRUE	high	https://medlineplus.gov/ency/patientinstructions/000767.htm	AMD expansion is in source; salmon, tuna and mackerel as omega-3 rich fish confirmed by MedlinePlus; no source date, judged as of today
+16	14559	QA	TRUE	high	https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations	IRS: S corps may have no more than 100 shareholders; C corps have no such cap; no source date, judged as of today
+17	14920	QA	TRUE	high	https://www.cdc.gov/hiv/about/index.html	CDC says some people have no symptoms after HIV infection; no source date, judged as of today
+18	16640	QA	GENERIC	high	-	Generic presentation advice (common mistakes) with no checkable fact
+19	11879	QA	IN_SOURCE	medium	-	"Passages say double cream whips into peaks and makes thicker sauces; ""desserts"" is a light paraphrase"
+20	17444	QA	IN_SOURCE	high	-	Unit conversion of stated 350F (about 177C; 175C is the standard oven equivalent)
+21	14967	QA	TRUE	low	https://health.clevelandclinic.org/benefits-of-asparagus	Asparagus contains antioxidants that neutralize free radicals (Cleveland Clinic); human evidence for protective effect is limited; no source date, judged as of today
+22	13834	QA	FALSE	low	https://en.wikipedia.org/wiki/Design_rule_for_Camera_File_system	"DCIM is the camera/memory-card folder, not a default computer location; ""My Pictures""/Pictures part is right; mixed claim; no source date, judged as of today"
+23	17638	QA	IN_SOURCE	high	-	Unit conversion of stated 9C (48.2F)
+24	13653	QA	GENERIC	medium	-	"Vague ""health benefits"" puffery with no specific checkable claim"
+25	16431	QA	IN_SOURCE	medium	-	Passage 3 gives 24-29C year round for the Caribbean; F values are conversions (applied to Venezuela's coast by the response)
+26	12878	QA	GENERIC	high	-	"Generic instruction (""repeat if necessary"") with no checkable fact"
+27	14043	QA	UNVERIFIABLE	low	-	"Short notice in source loosely implies urgency, but ""non-confidential topics"" has no reliable reference; vague characterization"
+28	12101	QA	IN_SOURCE	high	-	Acronym expansion of AMD, which passage 1 names
+29	12061	QA	TRUE	medium	https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_2e_(OpenStax)/05%3A_Energy_Maintenance_and_Environmental_Exchange/25%3A_The_Urinary_System/25.07%3A_Tubular_Reabsorption	[redacted 2026-12-19: overlapped a test implicit_true window in check_test_leak.py; removed unread]
+30	12084	QA	IN_SOURCE	medium	-	"Passage 2 says ""mix in the cubes of cheese""; ""some"" is a trivial paraphrase"
+31	17168	QA	IN_SOURCE	low	-	"Main factual claim (use right kind of paint for desired outcome) is in passages 1 and 3; added ""bold color or unique design"" is generic advice"
+32	15946	QA	TRUE	high	https://medlineplus.gov/ency/article/000680.htm	Antibiotics are the standard treatment for bacterial meningitis and do not work for viral; no source date, judged as of today
+33	11897	QA	IN_SOURCE	medium	-	Source lists kale for calcium and as a dark leafy vegetable; greens/leafy greens given for potassium and magnesium
+34	14537	QA	GENERIC	medium	-	Procedural laundry step with no checkable fact
+35	17380	QA	TRUE	low	https://www.americastestkitchen.com/articles/8063-how-to-make-ghee	ATK quotes simmering ghee aroma as caramel-like; most sources say nutty; step order is loose; no source date, judged as of today
+36	13621	QA	IN_SOURCE	high	-	"Passage 3 ""Link to the secretary of state"" directly implies a website"
+37	14901	QA	IN_SOURCE	low	-	"Passage 3 says the syrinx serves as voice box; ""producing vocalizations"" paraphrases that; the response wrongly lists it as an air-sac function (outside span)"
+38	17650	QA	GENERIC	high	-	Hedging disclaimer advising to check with the embassy
+39	15830	QA	TRUE	medium	https://en.wikipedia.org/wiki/Sloppy_joe	Sloppy joes are standardly served on hamburger buns; toast not confirmed; no source date, judged as of today
+40	13635	QA	GENERIC	high	-	Hedging filler with no checkable fact

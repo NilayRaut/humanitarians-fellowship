@@ -1,0 +1,41 @@
+item	response_id	task	verdict	confidence	reference_url	reason
+81	8926	Data2txt	TRUE	low	https://www.santabarbaraca.com/places-to-go/the-funk-zone/	116 Santa Barbara St is in the Funk Zone, a central area between downtown and the waterfront; 'heart' is loose
+82	10492	Data2txt	IN_SOURCE	high	-	Reviews mention a veggie burger and a vegan tofu dish
+83	7108	Data2txt	IN_SOURCE	high	-	Review: vegetable curry had great depth of flavor, a bit oily
+84	8694	Data2txt	IN_SOURCE	high	-	Review: phone order ready in ten minutes; quick meal
+85	9743	Data2txt	IN_SOURCE	medium	-	Categories include Bakeries and Delis; review says snacks plentiful and food looked delicious
+86	10891	Data2txt	IN_SOURCE	medium	-	Reviews call it cute, stunning patio, nice calm and intimate atmosphere; paraphrase
+87	11355	Data2txt	UNVERIFIABLE	medium	-	Ownership of a closed private business; source silent, no reliable reference found
+88	10557	Data2txt	UNVERIFIABLE	low	-	No source review mentions price (attribution to reviewers unsupported); no reference for a closed private business
+89	11044	Data2txt	UNVERIFIABLE	low	-	1013 Bath St is in West Downtown per listings, but no reputable page confirming a central location was opened
+90	8705	Data2txt	GENERIC	medium	-	Subjective atmosphere puffery; no review describes atmosphere
+91	6506	Data2txt	GENERIC	medium	-	Subjective descriptor; reviews mention sports, happy hour and noise
+92	9142	Data2txt	TRUE	high	https://www.independent.com/2018/09/04/ca-dario-expands-its-italian-grip/	Ca' Dario Pizzeria Veloce is part of the Italian Ca' Dario group, serving Italian dishes (2018)
+93	10491	Data2txt	IN_SOURCE	high	-	Categories list seafood, steakhouse, American, cocktail and wine bars
+94	9531	Data2txt	IN_SOURCE	medium	-	Review: going for 40+ years, Don Q has endured; implies loyal regulars
+95	6599	Data2txt	UNVERIFIABLE	low	-	1218 Santa Barbara St looks downtown, but no reputable page confirming it could be opened
+96	11362	Data2txt	UNVERIFIABLE	medium	-	Salads and entrees confirmed (Noozhawk 2012) but no reference found for burgers or sandwiches
+97	6881	Data2txt	GENERIC	medium	-	Subjective atmosphere descriptor; one review complains of rude service
+98	9686	Data2txt	IN_SOURCE	high	-	business_stars 4.0 and reviews present in source
+99	8717	Data2txt	GENERIC	medium	-	'Authentic' is opinion; Argentine empanadas themselves are in source
+100	8699	Data2txt	GENERIC	low	-	Embellishes 'service is always excellent'; friendly and attentive not stated
+101	9490	Data2txt	GENERIC	high	-	'Cozy' is subjective; source only says outdoor seating exists
+102	11039	Data2txt	TRUE	medium	https://www.independent.com/2013/09/13/press-room/	Press Room is downtown just off State St, the bar district
+103	6118	Data2txt	TRUE	medium	https://www.independent.com/2019/03/25/daves-dogs-grill-from-cart-instant-classic/	2019 menu has a chili dog with cheddar and a Chicago dog with relish (shortly after the 2018 source)
+104	9398	Data2txt	TRUE	medium	https://discoverbuellton.com/dining/rudys-fresh-mexican-food/	Rudy's menu began with burgers and burritos; the 811 State St location itself not confirmed
+105	6310	Data2txt	FALSE	low	https://www.independent.com/2022/01/12/reunion-kitchen-drink-serving-shoreline-smiles/	1118 E Cabrillo Blvd is the Cabrillo Pavilion on East Beach waterfront, not central/downtown
+106	8201	Data2txt	TRUE	medium	https://www.independent.com/2020/08/25/carpinteria-caterer-becomes-restaurant-at-rincon-beach-bar/	2020 menu: ahi poke, pork belly bao, hot chicken, black bean veggie sliders
+107	10893	Data2txt	IN_SOURCE	high	-	Vegan category and reviews imply vegetarian options
+108	10025	Data2txt	TRUE	medium	http://www.elsitiorestaurantsb.com/	El Sitio official menu has a burritos section; De La Vina reviews only name other dishes
+109	9885	Data2txt	GENERIC	medium	-	Subjective descriptor; no review calls it cozy (one says intimate wine room, chill vibe)
+110	9819	Data2txt	IN_SOURCE	high	-	Review mentions fettuccine alfredo
+111	8717	Data2txt	GENERIC	high	-	'Charming eatery' is puffery with no checkable fact
+112	10322	Data2txt	TRUE	medium	https://www.tacobell.com/news/taco-bell-is-revamping-its-menu	Taco Bell kept nachos on its menu after the 2020 revamp (added a Grande Nachos Box)
+113	7104	Data2txt	GENERIC	medium	-	[redacted 2026-12-19: overlapped a test implicit_true window in check_test_leak.py; removed unread]
+114	6896	Data2txt	GENERIC	high	-	Hedged inference from takeout and good-for-groups attributes
+115	9517	Data2txt	GENERIC	medium	-	'Cozy' is subjective; source says classy only
+116	7703	Data2txt	IN_SOURCE	medium	-	Reviews: hearty breakfast, filled omelette, dishes tasty and hearty
+117	5846	Data2txt	IN_SOURCE	medium	-	Dumplings and Chinese dishes in Isla Vista stated; popularity implied by rush-hour mentions
+118	11309	Data2txt	TRUE	high	https://santabarbaraca.com/businesses/santa-barbara-public-market/	38 W Victoria is the Public Market, described as in the heart of downtown
+119	7443	Data2txt	GENERIC	medium	-	'Cozy' is subjective; reviews only say little spot
+120	9735	Data2txt	GENERIC	medium	-	'Cozy atmosphere' is subjective; reviews do not describe atmosphere

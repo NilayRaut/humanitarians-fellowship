@@ -1,0 +1,41 @@
+item	response_id	task	verdict	confidence	reference_url	reason
+41	4139	Summary	TRUE	high	https://en.wikipedia.org/wiki/Derrick_Henry	Henry was drafted by the Titans in 2016 (2nd round); source gives no year
+42	5110	Summary	TRUE	high	https://en.wikipedia.org/wiki/Kim_Reynolds	Source says only Governor Reynolds; Kim Reynolds is Iowa governor since 2017, incl. Oct 2023
+43	2180	Summary	TRUE	high	https://en.wikipedia.org/wiki/Catherine,_Princess_of_Wales	Source says Kate/William and Kate; full name Kate Middleton is outside knowledge (context's 'third child' is wrong but outside span)
+44	3552	Summary	UNVERIFIABLE	low	-	Source says intense fighting for months; 'most intense in whole of Iraq' is a vague superlative with no reference found
+45	5573	Summary	UNVERIFIABLE	medium	-	Source says it was unclear who didn't make the trip; absence of these four not stated or checkable
+46	2042	Summary	TRUE	high	https://en.wikipedia.org/wiki/April_2015_Nepal_earthquake	M7.8 Gorkha quake was the worst since the 1934 quake; source gives magnitude but no comparison
+47	4660	Summary	CONTRADICTED_BY_SOURCE	medium	-	Source: TLC looking ahead to a sixth season but 'nothing is official yet'; span says renewed
+48	3093	Summary	IN_SOURCE	high	-	Source describes mobs with machetes attacking immigrants
+49	111	Summary	TRUE	high	https://www.cbsnews.com/news/don-mclean-american-pie-sells-at-auction	Source says Christie's sold it; outside reports confirm it was an auction on Apr 7 2015
+50	3782	Summary	FALSE	low	https://tvline.com/recaps/big-brother-recap-double-eviction-blue-america-evicted-1235066047	Nothing was delayed: Blue was evicted at the scheduled Thursday live show (Oct 26 2023); source only says Thursday's live eviction
+51	1118	Summary	IN_SOURCE	medium	-	Source says the tour wraps touring in support of Lazaretto; 'likely to include songs' is a hedge
+52	1821	Summary	IN_SOURCE	high	-	Source states Stephanopoulos co-hosts GMA and moderates This Week
+53	3166	Summary	TRUE	high	https://en.wikipedia.org/wiki/USS_Oklahoma_(BB-37)	Oklahoma was sunk at Pearl Harbor on Dec 7 1941; source mentions only the exhumation
+54	1197	Summary	CONTRADICTED_BY_SOURCE	medium	-	Source places the Whedon-criticised scene in the Jurassic World trailer, not Fantastic Four
+55	3591	Summary	TRUE	high	https://en.wikipedia.org/wiki/Garissa_University_College_attack	At least 79 injured; source gives no injury count
+56	1719	Summary	GENERIC	medium	-	[redacted 2026-12-19: overlapped a test implicit_true window in check_test_leak.py; removed unread]
+57	4334	Summary	IN_SOURCE	medium	-	Paraphrase of Andy calling her 'a great player'; the quoted word 'fantastic' is not in source
+58	3575	Summary	TRUE	high	https://www.cbsnews.com/amp/news/walter-scott-shooting-no-justice-no-peace-rally-fatal-police-encounter	Apr 8 2015 'No justice, no peace' rally at North Charleston City Hall; source mentions no protests
+59	3574	Summary	TRUE	medium	https://www.cbsnews.com/amp/news/walter-scott-shooting-no-justice-no-peace-rally-fatal-police-encounter	Protests and outrage at city hall on Apr 8 2015 confirmed; 'reform' demands only loosely supported
+60	2351	Summary	TRUE	medium	https://www.nbcnews.com/storyline/nepal-earthquake/nepal-earthquake-shattered-historic-sites-foretell-long-term-economic-impact-n349321	Shock/loss is in source; tourism concerns confirmed by NBC Apr 27 2015
+61	4720	Summary	IN_SOURCE	medium	-	Source: CPSC says stop using immediately; firmware update via the app (span says website)
+62	2030	Summary	IN_SOURCE	medium	-	Source says Nobel was won 'last year'; the article is from 2015, so 2014 follows
+63	4904	Summary	IN_SOURCE	high	-	Source says he will launch this Friday and file tomorrow
+64	5152	Summary	TRUE	high	https://en.wikipedia.org/wiki/Sunny_Hostin	Source says only 'Sunny'; Sunny Hostin is a View co-host since 2016
+65	4624	Summary	TRUE	high	https://hollywoodlife.com/2023/01/02/jeremiah-duggar-hannah-wissmann-first-baby-born-announcement/amp/	Brynley is a girl born Dec 25 2022; source names Brynley but not her sex
+66	3520	Summary	GENERIC	medium	-	Vague commentary about accountability; no checkable fact
+67	1076	Summary	IN_SOURCE	low	-	Loose paraphrase of 'fleeing suspect' in Tulsa County; 'escaped' overstates it
+68	1664	Summary	FALSE	high	https://en.wikipedia.org/wiki/Adrian_Peterson	As of Apr 2015 Peterson had 6 Pro Bowls (2007-10, 2012, 2013); the 7th came for the 2015 season
+69	1469	Summary	IN_SOURCE	high	-	Source describes Kennedy's 1962 Rice moon speech ('We choose to go to the moon')
+70	5149	Summary	TRUE	high	https://en.wikipedia.org/wiki/Sunny_Hostin	Source says only 'Sunny'; Sunny Hostin is a View co-host
+71	2350	Summary	IN_SOURCE	high	-	Source: pagodas destroyed, 'irreplaceable visual and spiritual loss'
+72	3899	Summary	TRUE	high	https://www.glo.texas.gov/es/node/22326	Central Texas State Veterans Cemetery is in Killeen TX; source mentions Killeen community, not location
+73	4713	Summary	IN_SOURCE	medium	-	Paraphrase of source: their ease is 'uncommon on talk shows today'
+74	1869	Summary	TRUE	high	https://en.wikipedia.org/wiki/Kenny_Ortega	Source says Kenneth Ortega; he is known as Kenny Ortega (born Kenneth John Ortega)
+75	4114	Summary	TRUE	high	https://en.wikipedia.org/wiki/Killing_of_Elijah_McClain	McClain's death led to protests and petitions (2019-2020); source does not mention them
+76	111	Summary	IN_SOURCE	high	-	Source says the song is 44 years old
+77	2312	Summary	UNVERIFIABLE	low	-	Source does not frame coloring as an alternative to exercise/meditation; vague marketing claim with no reference
+78	1244	Summary	GENERIC	medium	-	Puffery overgeneralising to all six shows; source praises only some
+79	5582	Summary	FALSE	low	https://www.legion.org/information-center/news/900-us-troops-deploying-to-middle-east-to-support-israel-add-stability-pentagon-says	Pentagon said Oct 2023 troop deployments were for deterrence/force protection and 'not going to Israel'
+80	1880	Summary	FALSE	low	https://en.wikipedia.org/wiki/Geoffrey_Lewis_(actor)	Reference lists only a Golden Globe nomination, no wins; source likewise mentions a nomination
