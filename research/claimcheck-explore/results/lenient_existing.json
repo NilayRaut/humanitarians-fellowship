@@ -1,0 +1,173 @@
+{
+ "response_level_train": {
+  "QA": {
+   "responses": 5034,
+   "hallucinated_strict": 1564,
+   "clean_under_L1": 365
+  },
+  "Summary": {
+   "responses": 4758,
+   "hallucinated_strict": 1482,
+   "clean_under_L1": 102
+  },
+  "Data2txt": {
+   "responses": 5298,
+   "hallucinated_strict": 3675,
+   "clean_under_L1": 138
+  }
+ },
+ "lettuce_on_flipping_responses": {
+  "QA": {
+   "flipping": 365,
+   "scored": 365,
+   "flagged_any_span": 335,
+   "flagged_pct": 91.8
+  },
+  "Summary": {
+   "flipping": 102,
+   "scored": 99,
+   "flagged_any_span": 92,
+   "flagged_pct": 92.9
+  },
+  "Data2txt": {
+   "flipping": 138,
+   "scored": 136,
+   "flagged_any_span": 115,
+   "flagged_pct": 84.6
+  }
+ },
+ "sentence_flag_rates": {
+  "hhem": {
+   "QA": {
+    "implicit": {
+     "n": 535,
+     "flag_pct": 61.3
+    },
+    "control": {
+     "n": 267,
+     "flag_pct": 71.2
+    },
+    "clean": {
+     "n": 300,
+     "flag_pct": 8.7
+    }
+   },
+   "Summary": {
+    "implicit": {
+     "n": 141,
+     "flag_pct": 53.2
+    },
+    "control": {
+     "n": 438,
+     "flag_pct": 61.2
+    },
+    "clean": {
+     "n": 300,
+     "flag_pct": 5.0
+    }
+   },
+   "Data2txt": {
+    "implicit": {
+     "n": 657,
+     "flag_pct": 72.1
+    },
+    "control": {
+     "n": 716,
+     "flag_pct": 89.8
+    },
+    "clean": {
+     "n": 300,
+     "flag_pct": 47.7
+    }
+   }
+  },
+  "minicheck": {
+   "QA": {
+    "implicit": {
+     "n": 150,
+     "flag_pct": 66.0
+    },
+    "control": {
+     "n": 150,
+     "flag_pct": 82.7
+    },
+    "clean": {
+     "n": 150,
+     "flag_pct": 32.7
+    }
+   },
+   "Summary": {
+    "implicit": {
+     "n": 141,
+     "flag_pct": 49.6
+    },
+    "control": {
+     "n": 150,
+     "flag_pct": 68.7
+    },
+    "clean": {
+     "n": 150,
+     "flag_pct": 10.7
+    }
+   },
+   "Data2txt": {
+    "implicit": {
+     "n": 150,
+     "flag_pct": 89.3
+    },
+    "control": {
+     "n": 150,
+     "flag_pct": 94.0
+    },
+    "clean": {
+     "n": 150,
+     "flag_pct": 60.0
+    }
+   }
+  },
+  "factcg": {
+   "QA": {
+    "implicit": {
+     "n": 150,
+     "flag_pct": 77.3
+    },
+    "control": {
+     "n": 150,
+     "flag_pct": 87.3
+    },
+    "clean": {
+     "n": 0,
+     "flag_pct": null
+    }
+   },
+   "Summary": {
+    "implicit": {
+     "n": 141,
+     "flag_pct": 65.2
+    },
+    "control": {
+     "n": 150,
+     "flag_pct": 82.7
+    },
+    "clean": {
+     "n": 0,
+     "flag_pct": null
+    }
+   },
+   "Data2txt": {
+    "implicit": {
+     "n": 0,
+     "flag_pct": null
+    },
+    "control": {
+     "n": 0,
+     "flag_pct": null
+    },
+    "clean": {
+     "n": 0,
+     "flag_pct": null
+    }
+   }
+  }
+ }
+}
