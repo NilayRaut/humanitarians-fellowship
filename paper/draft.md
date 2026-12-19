@@ -35,6 +35,8 @@
   4. Two undocumented training facts: LettuceDetect trains on these spans as positives, and HHEM-2.1-Open was trained on RAGTruth train.
 
 # 2. Related work
+`[Check: the numbers quoted from other papers in §2 and §3 (e.g. 40.5/94.9, 441/862, 15,090/2,700, 1,928/14,289) come from AI-reported notes; references.md confirmed titles, authors and years only. Check each number against the paper before citing.]`
+
 **Faithfulness vs factuality.**
 - Maynez et al. (maynez2020) separate intrinsic from extrinsic hallucination, and faithful from factual.
 - Cao et al. (cao2022) find that about half of hallucinated entities in BART/XSum summaries are factual (441 of 862).
