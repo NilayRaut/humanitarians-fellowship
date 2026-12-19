@@ -1,0 +1,842 @@
+[
+ {
+  "item": 1,
+  "task": "QA",
+  "response_id": "13029",
+  "start": 848,
+  "end": 865
+ },
+ {
+  "item": 2,
+  "task": "QA",
+  "response_id": "16232",
+  "start": 37,
+  "end": 158
+ },
+ {
+  "item": 3,
+  "task": "QA",
+  "response_id": "12340",
+  "start": 926,
+  "end": 1107
+ },
+ {
+  "item": 4,
+  "task": "QA",
+  "response_id": "13790",
+  "start": 166,
+  "end": 247
+ },
+ {
+  "item": 5,
+  "task": "QA",
+  "response_id": "12993",
+  "start": 100,
+  "end": 137
+ },
+ {
+  "item": 6,
+  "task": "QA",
+  "response_id": "15369",
+  "start": 1146,
+  "end": 1252
+ },
+ {
+  "item": 7,
+  "task": "QA",
+  "response_id": "17780",
+  "start": 714,
+  "end": 1120
+ },
+ {
+  "item": 8,
+  "task": "QA",
+  "response_id": "14984",
+  "start": 304,
+  "end": 444
+ },
+ {
+  "item": 9,
+  "task": "QA",
+  "response_id": "15111",
+  "start": 724,
+  "end": 747
+ },
+ {
+  "item": 10,
+  "task": "QA",
+  "response_id": "17192",
+  "start": 346,
+  "end": 527
+ },
+ {
+  "item": 11,
+  "task": "QA",
+  "response_id": "14535",
+  "start": 1029,
+  "end": 1097
+ },
+ {
+  "item": 12,
+  "task": "QA",
+  "response_id": "13609",
+  "start": 542,
+  "end": 581
+ },
+ {
+  "item": 13,
+  "task": "QA",
+  "response_id": "12788",
+  "start": 502,
+  "end": 560
+ },
+ {
+  "item": 14,
+  "task": "QA",
+  "response_id": "15279",
+  "start": 482,
+  "end": 702
+ },
+ {
+  "item": 15,
+  "task": "QA",
+  "response_id": "12099",
+  "start": 418,
+  "end": 560
+ },
+ {
+  "item": 16,
+  "task": "QA",
+  "response_id": "14559",
+  "start": 842,
+  "end": 1031
+ },
+ {
+  "item": 17,
+  "task": "QA",
+  "response_id": "14920",
+  "start": 337,
+  "end": 457
+ },
+ {
+  "item": 18,
+  "task": "QA",
+  "response_id": "16640",
+  "start": 305,
+  "end": 483
+ },
+ {
+  "item": 19,
+  "task": "QA",
+  "response_id": "11879",
+  "start": 350,
+  "end": 415
+ },
+ {
+  "item": 20,
+  "task": "QA",
+  "response_id": "17444",
+  "start": 157,
+  "end": 164
+ },
+ {
+  "item": 21,
+  "task": "QA",
+  "response_id": "14967",
+  "start": 469,
+  "end": 550
+ },
+ {
+  "item": 22,
+  "task": "QA",
+  "response_id": "13834",
+  "start": 315,
+  "end": 369
+ },
+ {
+  "item": 23,
+  "task": "QA",
+  "response_id": "17638",
+  "start": 177,
+  "end": 184
+ },
+ {
+  "item": 24,
+  "task": "QA",
+  "response_id": "13653",
+  "start": 707,
+  "end": 727
+ },
+ {
+  "item": 25,
+  "task": "QA",
+  "response_id": "16431",
+  "start": 391,
+  "end": 408
+ },
+ {
+  "item": 26,
+  "task": "QA",
+  "response_id": "12878",
+  "start": 354,
+  "end": 389
+ },
+ {
+  "item": 27,
+  "task": "QA",
+  "response_id": "14043",
+  "start": 576,
+  "end": 648
+ },
+ {
+  "item": 28,
+  "task": "QA",
+  "response_id": "12101",
+  "start": 426,
+  "end": 464
+ },
+ {
+  "item": 29,
+  "task": "QA",
+  "response_id": "12061",
+  "start": 167,
+  "end": 276
+ },
+ {
+  "item": 30,
+  "task": "QA",
+  "response_id": "12084",
+  "start": 427,
+  "end": 431
+ },
+ {
+  "item": 31,
+  "task": "QA",
+  "response_id": "17168",
+  "start": 542,
+  "end": 708
+ },
+ {
+  "item": 32,
+  "task": "QA",
+  "response_id": "15946",
+  "start": 781,
+  "end": 877
+ },
+ {
+  "item": 33,
+  "task": "QA",
+  "response_id": "11897",
+  "start": 748,
+  "end": 786
+ },
+ {
+  "item": 34,
+  "task": "QA",
+  "response_id": "14537",
+  "start": 650,
+  "end": 705
+ },
+ {
+  "item": 35,
+  "task": "QA",
+  "response_id": "17380",
+  "start": 458,
+  "end": 477
+ },
+ {
+  "item": 36,
+  "task": "QA",
+  "response_id": "13621",
+  "start": 461,
+  "end": 468
+ },
+ {
+  "item": 37,
+  "task": "QA",
+  "response_id": "14901",
+  "start": 765,
+  "end": 801
+ },
+ {
+  "item": 38,
+  "task": "QA",
+  "response_id": "17650",
+  "start": 865,
+  "end": 1044
+ },
+ {
+  "item": 39,
+  "task": "QA",
+  "response_id": "15830",
+  "start": 651,
+  "end": 678
+ },
+ {
+  "item": 40,
+  "task": "QA",
+  "response_id": "13635",
+  "start": 1235,
+  "end": 1315
+ },
+ {
+  "item": 41,
+  "task": "Summary",
+  "response_id": "4139",
+  "start": 149,
+  "end": 195
+ },
+ {
+  "item": 42,
+  "task": "Summary",
+  "response_id": "5110",
+  "start": 70,
+  "end": 73
+ },
+ {
+  "item": 43,
+  "task": "Summary",
+  "response_id": "2180",
+  "start": 34,
+  "end": 48
+ },
+ {
+  "item": 44,
+  "task": "Summary",
+  "response_id": "3552",
+  "start": 453,
+  "end": 473
+ },
+ {
+  "item": 45,
+  "task": "Summary",
+  "response_id": "5573",
+  "start": 424,
+  "end": 493
+ },
+ {
+  "item": 46,
+  "task": "Summary",
+  "response_id": "2042",
+  "start": 426,
+  "end": 470
+ },
+ {
+  "item": 47,
+  "task": "Summary",
+  "response_id": "4660",
+  "start": 253,
+  "end": 337
+ },
+ {
+  "item": 48,
+  "task": "Summary",
+  "response_id": "3093",
+  "start": 47,
+  "end": 62
+ },
+ {
+  "item": 49,
+  "task": "Summary",
+  "response_id": "111",
+  "start": 416,
+  "end": 431
+ },
+ {
+  "item": 50,
+  "task": "Summary",
+  "response_id": "3782",
+  "start": 392,
+  "end": 498
+ },
+ {
+  "item": 51,
+  "task": "Summary",
+  "response_id": "1118",
+  "start": 434,
+  "end": 495
+ },
+ {
+  "item": 52,
+  "task": "Summary",
+  "response_id": "1821",
+  "start": 790,
+  "end": 860
+ },
+ {
+  "item": 53,
+  "task": "Summary",
+  "response_id": "3166",
+  "start": 477,
+  "end": 508
+ },
+ {
+  "item": 54,
+  "task": "Summary",
+  "response_id": "1197",
+  "start": 432,
+  "end": 503
+ },
+ {
+  "item": 55,
+  "task": "Summary",
+  "response_id": "3591",
+  "start": 145,
+  "end": 169
+ },
+ {
+  "item": 56,
+  "task": "Summary",
+  "response_id": "1719",
+  "start": 851,
+  "end": 947
+ },
+ {
+  "item": 57,
+  "task": "Summary",
+  "response_id": "4334",
+  "start": 322,
+  "end": 394
+ },
+ {
+  "item": 58,
+  "task": "Summary",
+  "response_id": "3575",
+  "start": 714,
+  "end": 769
+ },
+ {
+  "item": 59,
+  "task": "Summary",
+  "response_id": "3574",
+  "start": 574,
+  "end": 708
+ },
+ {
+  "item": 60,
+  "task": "Summary",
+  "response_id": "2351",
+  "start": 717,
+  "end": 859
+ },
+ {
+  "item": 61,
+  "task": "Summary",
+  "response_id": "4720",
+  "start": 550,
+  "end": 706
+ },
+ {
+  "item": 62,
+  "task": "Summary",
+  "response_id": "2030",
+  "start": 295,
+  "end": 335
+ },
+ {
+  "item": 63,
+  "task": "Summary",
+  "response_id": "4904",
+  "start": 231,
+  "end": 237
+ },
+ {
+  "item": 64,
+  "task": "Summary",
+  "response_id": "5152",
+  "start": 396,
+  "end": 408
+ },
+ {
+  "item": 65,
+  "task": "Summary",
+  "response_id": "4624",
+  "start": 269,
+  "end": 292
+ },
+ {
+  "item": 66,
+  "task": "Summary",
+  "response_id": "3520",
+  "start": 611,
+  "end": 639
+ },
+ {
+  "item": 67,
+  "task": "Summary",
+  "response_id": "1076",
+  "start": 58,
+  "end": 92
+ },
+ {
+  "item": 68,
+  "task": "Summary",
+  "response_id": "1664",
+  "start": 458,
+  "end": 489
+ },
+ {
+  "item": 69,
+  "task": "Summary",
+  "response_id": "1469",
+  "start": 316,
+  "end": 351
+ },
+ {
+  "item": 70,
+  "task": "Summary",
+  "response_id": "5149",
+  "start": 556,
+  "end": 568
+ },
+ {
+  "item": 71,
+  "task": "Summary",
+  "response_id": "2350",
+  "start": 606,
+  "end": 718
+ },
+ {
+  "item": 72,
+  "task": "Summary",
+  "response_id": "3899",
+  "start": 322,
+  "end": 364
+ },
+ {
+  "item": 73,
+  "task": "Summary",
+  "response_id": "4713",
+  "start": 630,
+  "end": 686
+ },
+ {
+  "item": 74,
+  "task": "Summary",
+  "response_id": "1869",
+  "start": 196,
+  "end": 201
+ },
+ {
+  "item": 75,
+  "task": "Summary",
+  "response_id": "4114",
+  "start": 394,
+  "end": 446
+ },
+ {
+  "item": 76,
+  "task": "Summary",
+  "response_id": "111",
+  "start": 269,
+  "end": 307
+ },
+ {
+  "item": 77,
+  "task": "Summary",
+  "response_id": "2312",
+  "start": 576,
+  "end": 657
+ },
+ {
+  "item": 78,
+  "task": "Summary",
+  "response_id": "1244",
+  "start": 204,
+  "end": 333
+ },
+ {
+  "item": 79,
+  "task": "Summary",
+  "response_id": "5582",
+  "start": 807,
+  "end": 862
+ },
+ {
+  "item": 80,
+  "task": "Summary",
+  "response_id": "1880",
+  "start": 369,
+  "end": 411
+ },
+ {
+  "item": 81,
+  "task": "Data2txt",
+  "response_id": "8926",
+  "start": 796,
+  "end": 826
+ },
+ {
+  "item": 82,
+  "task": "Data2txt",
+  "response_id": "10492",
+  "start": 383,
+  "end": 401
+ },
+ {
+  "item": 83,
+  "task": "Data2txt",
+  "response_id": "7108",
+  "start": 818,
+  "end": 848
+ },
+ {
+  "item": 84,
+  "task": "Data2txt",
+  "response_id": "8694",
+  "start": 479,
+  "end": 501
+ },
+ {
+  "item": 85,
+  "task": "Data2txt",
+  "response_id": "9743",
+  "start": 172,
+  "end": 220
+ },
+ {
+  "item": 86,
+  "task": "Data2txt",
+  "response_id": "10891",
+  "start": 1190,
+  "end": 1210
+ },
+ {
+  "item": 87,
+  "task": "Data2txt",
+  "response_id": "11355",
+  "start": 109,
+  "end": 124
+ },
+ {
+  "item": 88,
+  "task": "Data2txt",
+  "response_id": "10557",
+  "start": 804,
+  "end": 823
+ },
+ {
+  "item": 89,
+  "task": "Data2txt",
+  "response_id": "11044",
+  "start": 145,
+  "end": 182
+ },
+ {
+  "item": 90,
+  "task": "Data2txt",
+  "response_id": "8705",
+  "start": 141,
+  "end": 160
+ },
+ {
+  "item": 91,
+  "task": "Data2txt",
+  "response_id": "6506",
+  "start": 595,
+  "end": 612
+ },
+ {
+  "item": 92,
+  "task": "Data2txt",
+  "response_id": "9142",
+  "start": 191,
+  "end": 206
+ },
+ {
+  "item": 93,
+  "task": "Data2txt",
+  "response_id": "10491",
+  "start": 165,
+  "end": 199
+ },
+ {
+  "item": 94,
+  "task": "Data2txt",
+  "response_id": "9531",
+  "start": 280,
+  "end": 299
+ },
+ {
+  "item": 95,
+  "task": "Data2txt",
+  "response_id": "6599",
+  "start": 1323,
+  "end": 1345
+ },
+ {
+  "item": 96,
+  "task": "Data2txt",
+  "response_id": "11362",
+  "start": 413,
+  "end": 461
+ },
+ {
+  "item": 97,
+  "task": "Data2txt",
+  "response_id": "6881",
+  "start": 393,
+  "end": 411
+ },
+ {
+  "item": 98,
+  "task": "Data2txt",
+  "response_id": "9686",
+  "start": 414,
+  "end": 461
+ },
+ {
+  "item": 99,
+  "task": "Data2txt",
+  "response_id": "8717",
+  "start": 1619,
+  "end": 1638
+ },
+ {
+  "item": 100,
+  "task": "Data2txt",
+  "response_id": "8699",
+  "start": 374,
+  "end": 402
+ },
+ {
+  "item": 101,
+  "task": "Data2txt",
+  "response_id": "9490",
+  "start": 1214,
+  "end": 1218
+ },
+ {
+  "item": 102,
+  "task": "Data2txt",
+  "response_id": "11039",
+  "start": 762,
+  "end": 803
+ },
+ {
+  "item": 103,
+  "task": "Data2txt",
+  "response_id": "6118",
+  "start": 352,
+  "end": 415
+ },
+ {
+  "item": 104,
+  "task": "Data2txt",
+  "response_id": "9398",
+  "start": 167,
+  "end": 174
+ },
+ {
+  "item": 105,
+  "task": "Data2txt",
+  "response_id": "6310",
+  "start": 174,
+  "end": 211
+ },
+ {
+  "item": 106,
+  "task": "Data2txt",
+  "response_id": "8201",
+  "start": 141,
+  "end": 169
+ },
+ {
+  "item": 107,
+  "task": "Data2txt",
+  "response_id": "10893",
+  "start": 208,
+  "end": 226
+ },
+ {
+  "item": 108,
+  "task": "Data2txt",
+  "response_id": "10025",
+  "start": 252,
+  "end": 260
+ },
+ {
+  "item": 109,
+  "task": "Data2txt",
+  "response_id": "9885",
+  "start": 891,
+  "end": 903
+ },
+ {
+  "item": 110,
+  "task": "Data2txt",
+  "response_id": "9819",
+  "start": 239,
+  "end": 254
+ },
+ {
+  "item": 111,
+  "task": "Data2txt",
+  "response_id": "8717",
+  "start": 1760,
+  "end": 1775
+ },
+ {
+  "item": 112,
+  "task": "Data2txt",
+  "response_id": "10322",
+  "start": 208,
+  "end": 215
+ },
+ {
+  "item": 113,
+  "task": "Data2txt",
+  "response_id": "7104",
+  "start": 780,
+  "end": 831
+ },
+ {
+  "item": 114,
+  "task": "Data2txt",
+  "response_id": "6896",
+  "start": 826,
+  "end": 925
+ },
+ {
+  "item": 115,
+  "task": "Data2txt",
+  "response_id": "9517",
+  "start": 257,
+  "end": 261
+ },
+ {
+  "item": 116,
+  "task": "Data2txt",
+  "response_id": "7703",
+  "start": 378,
+  "end": 404
+ },
+ {
+  "item": 117,
+  "task": "Data2txt",
+  "response_id": "5846",
+  "start": 675,
+  "end": 785
+ },
+ {
+  "item": 118,
+  "task": "Data2txt",
+  "response_id": "11309",
+  "start": 48,
+  "end": 85
+ },
+ {
+  "item": 119,
+  "task": "Data2txt",
+  "response_id": "7443",
+  "start": 271,
+  "end": 275
+ },
+ {
+  "item": 120,
+  "task": "Data2txt",
+  "response_id": "9735",
+  "start": 169,
+  "end": 193
+ }
+]
