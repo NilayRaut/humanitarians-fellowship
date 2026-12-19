@@ -4,9 +4,9 @@
   "task": "QA",
   "auroc_implicit_vs_control": 0.5562357800413035,
   "mean_support": {
-   "implicit": 0.3938732336448597,
-   "control": 0.31859138576779056,
-   "clean": 0.8823955000000001
+   "implicit": 0.3938732336448596,
+   "control": 0.31859138576779045,
+   "clean": 0.8823954999999997
   }
  },
  {
@@ -14,9 +14,9 @@
   "task": "Summary",
   "auroc_implicit_vs_control": 0.5615385860941092,
   "mean_support": {
-   "implicit": 0.4599128368794327,
-   "control": 0.3865583789954336,
-   "clean": 0.8947538666666657
+   "implicit": 0.4599128368794328,
+   "control": 0.38655837899543366,
+   "clean": 0.8947538666666662
   }
  },
  {
@@ -24,9 +24,9 @@
   "task": "Data2txt",
   "auroc_implicit_vs_control": 0.6562364480497946,
   "mean_support": {
-   "implicit": 0.3290927701674271,
-   "control": 0.18975104748603375,
-   "clean": 0.5186816333333333
+   "implicit": 0.3290927701674277,
+   "control": 0.18975104748603353,
+   "clean": 0.5186816333333335
   }
  },
  {
@@ -34,9 +34,9 @@
   "task": "QA",
   "auroc_implicit_vs_control": 0.6202444444444445,
   "mean_support": {
-   "implicit": 0.3529049333333332,
-   "control": 0.21374320000000008,
-   "clean": 0.6560859333333334
+   "implicit": 0.35290493333333317,
+   "control": 0.21374320000000002,
+   "clean": 0.656085933333333
   }
  },
  {
@@ -44,9 +44,9 @@
   "task": "Summary",
   "auroc_implicit_vs_control": 0.6253900709219858,
   "mean_support": {
-   "implicit": 0.4950841134751772,
-   "control": 0.3303134,
-   "clean": 0.874965933333333
+   "implicit": 0.4950841134751776,
+   "control": 0.3303133999999999,
+   "clean": 0.8749659333333335
   }
  },
  {
@@ -54,9 +54,9 @@
   "task": "Data2txt",
   "auroc_implicit_vs_control": 0.5707555555555556,
   "mean_support": {
-   "implicit": 0.1680712666666667,
-   "control": 0.10979820000000005,
-   "clean": 0.41615033333333323
+   "implicit": 0.16807126666666666,
+   "control": 0.10979819999999998,
+   "clean": 0.41615033333333346
   }
  },
  {
@@ -64,8 +64,8 @@
   "task": "QA",
   "auroc_implicit_vs_control": 0.5993777777777778,
   "mean_support": {
-   "implicit": 0.30139539999999976,
-   "control": 0.2235914000000002
+   "implicit": 0.3013953999999997,
+   "control": 0.22359140000000002
   }
  },
  {
@@ -73,8 +73,8 @@
   "task": "Summary",
   "auroc_implicit_vs_control": 0.6445862884160757,
   "mean_support": {
-   "implicit": 0.3997744680851065,
-   "control": 0.2610999333333334
+   "implicit": 0.39977446808510636,
+   "control": 0.2610999333333333
   }
  }
 ]

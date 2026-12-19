@@ -227,9 +227,9 @@ def main():
     auroc_rows = []
     for name, scores in (("hhem", hhem), ("minicheck", minicheck), ("factcg", factcg)):
         for task in TASKS:
-            got = {g: [scores[k] for k in {f'{u["response_id"]}:{u["sent_start"]}'
+            got = {g: [scores[k] for k in sorted({f'{u["response_id"]}:{u["sent_start"]}'
                                            for u in units if u["pure"] and u["task"] == task
-                                           and u["group"] == g} if k in scores]
+                                           and u["group"] == g}) if k in scores]
                    for g in ("implicit", "control", "clean")}
             if got["implicit"] and got["control"]:
                 auroc_rows.append({"checker": name, "task": task,
