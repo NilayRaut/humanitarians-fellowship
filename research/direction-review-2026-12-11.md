@@ -58,3 +58,15 @@ Each criterion gets 0, 1 or 2 points, for a total out of 14. The plan is scored 
 **Ready to work on** only if: no criterion scores 0, Novel scores at least 1, Feasible scores 2, Informative either way scores at least 1, and the total is at least 11 of 14.
 
 **Pre-registration gate:** no experiment runs until the predictions are written and dated in this repo.
+
+## Update 2026-12-21: McKenna et al. 2023 citation checked (Claude Code, not Nilay)
+
+The table row above is left as written. Checked against the arXiv abstract page on 2026-12-21 by a Claude Code fetch agent:
+
+- **Title:** "Sources of Hallucination by Large Language Models on Inference Tasks"
+- **Authors:** Nick McKenna, Tianyi Li, Liang Cheng, Mohammad Javad Hosseini, Mark Johnson, Mark Steedman
+- **Year / venue:** 2023, Findings of EMNLP 2023 (arXiv v1 23 May 2023, v2 22 Oct 2023)
+- **URL:** https://arxiv.org/abs/2305.14552
+- **Does the abstract support the row's summary?** Yes, in substance. The abstract says that when a hypothesis is attested in training data, "regardless of the premise, models falsely label NLI test samples as entailing".
+
+Only the abstract was read, not the full paper, so the tag becomes **[AI-reported, citation checked]**. It is not [Nilay] or [AI-assisted]. Nilay should read the paper before citing its details.
