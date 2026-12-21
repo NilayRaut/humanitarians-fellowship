@@ -2,6 +2,8 @@
 
 # Test audit codebook (draft)
 
+**In plain words.** For each of the 101 test spans you pick one of six verdicts: is the content in the source, contradicted by it, true, false, filler, or unverifiable? Truth is judged as of the article's date, and TRUE/FALSE need a URL you opened. The rules below come from what the two AI pilots ran into. The ten decisions at the end are yours: make them, save the file as `codebook.md`, and commit it before judging anything.
+
 **Scope.** The 101 RAGTruth TEST spans with `implicit_true` set (`test-counts.txt`: Data2txt 44, QA 46, Summary 11; 99 Subtle Baseless, 1 Evident Baseless, 1 Evident Conflict). RAGTruth's claim for each span: "correct, but not in the source". The audit asks whether that claim holds.
 
 **Where this comes from.** Two AI-judged pilots on TRAIN spans, neither reviewed by a human yet:
@@ -55,7 +57,7 @@ Each option comes with the evidence for it. None is pre-selected.
 1. **Verdict set.**
    - (a) The six above.
    - (b) The original four (true / false / unverifiable / inferable from source), as in `research-plan.md` step 1.
-   - Evidence for (a): IN_SOURCE and GENERIC together made up 40–59% of AI pilot verdicts (v1 40%, v2 58%), and CONTRADICTED filed real cases. Evidence for (b): it matches the plan written before the pilots, and it's simpler to agree with yourself on.
+   - Evidence for (a): IN_SOURCE and GENERIC together made up 40–58% of AI pilot verdicts (v1 40%, v2 58%), and CONTRADICTED filed real cases. Evidence for (b): it matches the plan written before the pilots, and it's simpler to agree with yourself on.
 2. **Which spans.**
    - (a) All 101.
    - (b) Only the 99 Subtle Baseless.

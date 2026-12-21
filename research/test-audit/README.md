@@ -1,6 +1,6 @@
 # Test audit: how to run it
 
-Claude draft, 2026-12-21. The tool and this guide were written by Claude Code. The judging is Nilay's; nothing here makes a judgement.
+Claude draft, 2026-12-21. Claude Code wrote everything in this folder (the counts script and its output, the codebook draft, this guide) and the tool `scripts/audit_test.py`. The judging is Nilay's; nothing here makes a judgement.
 
 ## In one paragraph
 RAGTruth marks 101 test spans as "correct, but not in the source" (`implicit_true`). The audit checks, by hand, whether that's right for each one. `scripts/audit_test.py` shows you one span at a time and saves your answers to a local file that never gets committed. You start with a 10-span timed pilot, then do the rest, then re-judge 30 of them a few days later to measure how consistent you are with yourself. Only counts and agreement numbers get committed. No test text ever does.
