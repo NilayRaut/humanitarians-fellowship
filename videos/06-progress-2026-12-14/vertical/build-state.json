@@ -1,0 +1,23 @@
+{
+  "status": "ready",
+  "output": "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/hai-progress-2026-12-14-vertical.mp4",
+  "sha256": "40e55d1b7b271c36c16eaaf8b06d66d1104f97c35ddadd07e74e5854dc002e91",
+  "duration_s": 82.29166666666667,
+  "input_sha256": {
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/media/B00.png": "c8e59f72119bc65d7901cdb30ac169877c406792cedf59ba930ed75c081bc172",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/media/B01.png": "3a1b2988daa414669707ab10b5e157b2a97aef3be34e6da39707e0af602e15cf",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/media/B02.png": "f47d72fce6509dc31166be4784b6f88ff72a1d7511652191948be84e454394f7",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/media/B03.png": "d7e21ee280bc7d6461c4f550456b76842acbaf99cb48e3d063a5e0a3f9d33cac",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/media/B04.png": "f54f6424cbcbe3f2d4f0be141eef961421b64f971357d9d220ce1213547694e0",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/media/B05.png": "92873c2e9df9c032b05877cb3e34747409260add2d77fa3c1d079d972af85295",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/media/B06.png": "7fc800b1fa53d7e94c791e6515313cf9b03e1ce454e3ada7a29ce43d4920a225",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/mp3/beat-B00.mp3": "b1fbb32a8c81af218ebaf4473041d59d98ebd2e41701e2215e6c90e3c1454ef2",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/mp3/beat-B01.mp3": "465a4a1270f5eca6d5976744966669566aa75fbd4f42c53bc95cb6ac897fb2cc",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/mp3/beat-B02.mp3": "837a30b19bda8cf26a1cfaeedcfc7b5f0a7f50c5f00ea109e4d461c32680a0d4",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/mp3/beat-B03.mp3": "809c8f64d4a8b7a84fb338f7460ecbd0c4e43873bf1425ef4296fb33c0713441",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/mp3/beat-B04.mp3": "47eb07e8e56bc2e2191a5a65b169fef11d93edeb2252b83a8d28d8edd147efcf",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/mp3/beat-B05.mp3": "07fd0e9145b12509dd0d35b21f1d95c10ea64007f11d5a0ce9c4182e2978e936",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/06-progress-2026-12-14/vertical/mp3/beat-B06.mp3": "f04e292d8a622c50dc88c078c71d980227c13b9234cf3b02fd665febdc6efc5e"
+  },
+  "at": "2026-12-21T05:21:56.366319+00:00"
+}

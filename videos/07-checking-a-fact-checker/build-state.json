@@ -1,0 +1,23 @@
+{
+  "status": "ready",
+  "output": "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/hai-checking-a-fact-checker.mp4",
+  "sha256": "ca6863b65db190d1435fb7b7be885b321c043a3198bff885e017f308d7c672c2",
+  "duration_s": 83.91666666666667,
+  "input_sha256": {
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/media/B00.png": "ab035e914bf6e7536899d19db95589d41590b81ae3eca9967405712710aeb3eb",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/media/B01.png": "2271c0bfab6424a71be1f41f28ceb3a1fc747038ae5358fa96e324483f3b666d",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/media/B02.png": "87a2ff2652a6162866917d1ff64c1fe23ac6b5bbf4b92c9b0736694afcd86be7",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/media/B03.png": "84067e563affc08b2704816eb61b9e4ded38ba8f21cd5da29c67fcc8c87c4aff",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/media/B04.png": "049ef4c4ecf57b4699d3a56ac921300b1108afc5d568e2744635bee4d2f37b33",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/media/B05.png": "a15749b42287a10c535b2a58692c3d1883a642e1c371bf103ded8e87d1bdd87a",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/media/B06.png": "879ad692e82fb5cbee515e57a738a0854c43de5967af44ec5af23699f2f2d708",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/mp3/beat-B00.mp3": "e3f13a1b436c6503b077d8e814bcba59bab96b7b701ebbb33eedc2af135c527a",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/mp3/beat-B01.mp3": "a1c1ae424647e267ce255a2f42612db619cb08e1f057910f20a981dce2ca21c3",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/mp3/beat-B02.mp3": "fba0d7d1a38d9825b5fbeb7a8230f7cf18bb9f102ac6c62803aa7043d503c480",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/mp3/beat-B03.mp3": "48c0f50ed4418463d42c541abff6cf2c6da9945a1975f8eb5d95ffcbb10f371d",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/mp3/beat-B04.mp3": "06c874e2bea06fb406758ec98d3b598df3ec4f56a61318f44be5f026bd582f45",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/mp3/beat-B05.mp3": "1277dbac9fbaea15a8f89f46e4fd72b706ab1abda023e30729e286a9fcaf3298",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/07-checking-a-fact-checker/mp3/beat-B06.mp3": "0bcdd4e604170708377ad5979506dc80a24c0b6d1bcbae09e08862ac69a250ac"
+  },
+  "at": "2026-12-21T05:24:57.336887+00:00"
+}
