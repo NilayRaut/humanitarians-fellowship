@@ -1,6 +1,16 @@
 > **Claude draft, for Nilay to rewrite.** Skeleton written 2026-12-19/20 by Claude Code. Not Nilay's text, and not reviewed by him. Every number traces to a results file or commit (given in brackets). `[PLACEHOLDER]` marks numbers that don't exist yet. Cite only entries in `references.md`.
 >
 > **Venue and format:** TBD (open question with PM). **Length and date:** TBD.
+>
+> **Waiting on the test audit (added 2026-12-21, Claude Code).** These parts can't be written until Nilay's blind audit of the 101 test spans is done:
+> - **Abstract:** the "Test audit" and "Implication" bullets.
+> - **§1:** contribution 3.
+> - **§4:** the test-audit protocol line. The protocol is drafted on `feat/test-audit-prep` (`research/test-audit/codebook-draft.md`, `README.md`) and is waiting on his codebook decisions.
+> - **§5.4:** all of it.
+> - **§6:** a limitation for the audit itself (one rater, self-agreement only).
+> - **§7:** the whole conclusion.
+>
+> §2, §3, §5.1–5.3 and the other limitations don't depend on it. No numbers were added or changed in this note.
 
 # Title options
 1. True but Unsupported: How Hallucination Checkers Treat RAGTruth's `implicit_true` Spans
