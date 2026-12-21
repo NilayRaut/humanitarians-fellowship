@@ -1,0 +1,12 @@
+RAGTruth TEST split: counts only (no text, no ids)
+test responses: 2700  (Data2txt=900  QA=900  Summary=900)
+test responses with >=1 labelled span (hallucinated): 943  (Data2txt=579  QA=160  Summary=204)
+labelled spans, all types: 1533  (Data2txt=1054  QA=235  Summary=244)
+
+implicit_true spans (raw flag): 101  (Data2txt=44  QA=46  Summary=11)
+  by label type: Evident Baseless Info=1  Evident Conflict=1  Subtle Baseless Info=99
+implicit_true and not due_to_null (strict flag): 101  (Data2txt=44  QA=46  Summary=11)
+due_to_null spans: 201  (Data2txt=201  QA=0  Summary=0)
+
+hallucinated responses whose every span is implicit_true: 49 of 943 = 5.2%  (Data2txt=15  QA=26  Summary=8)
+hallucinated responses with >=1 implicit_true span: 91  (Data2txt=42  QA=38  Summary=11)
