@@ -22,3 +22,6 @@ __pycache__/
 
 # Downloaded datasets (fetched by URL, never committed)
 data/
+
+# Test-audit answers and seen list quote test content: local only
+research/test-audit/*.local.*
