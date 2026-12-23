@@ -16,7 +16,7 @@ All 180 pilot spans matched a train unit. LettuceDetect covers all 180. The sent
 The per-task table is in `results/flag_by_verdict.md`. The biggest per-task contrast is HHEM in QA: TRUE 87% (13/15) vs IN_SOURCE 18% (2/11).
 
 ## What it shows
-- **All four checkers flag IN_SOURCE spans less often than TRUE spans** (by 5–24 points). For an IN_SOURCE span, not flagging is the right call, because the source does state it. So part of the checkers' "leniency" toward the `implicit_true` group may simply be correct behaviour on mislabelled spans.
+- **All four checkers flag IN_SOURCE spans less often than TRUE spans** (by about 5–23 points). For an IN_SOURCE span, not flagging is the right call, because the source does state it. So part of the checkers' "leniency" toward the `implicit_true` group may simply be correct behaviour on mislabelled spans.
 - **Spans confirmed true and absent from the source are flagged at high rates** (68–96%). These are close to the rates for other unsupported content (HHEM control: QA 71%, Summary 61%, Data2txt 90%; `tables.md`). So on these samples there's no sign that the checkers are lenient *because* the content is true.
 - **This is suggestive, not established.** In every checker, the TRUE and IN_SOURCE CIs overlap. n is small, the verdicts are AI-judged, and the pilots sampled tasks equally, so these pooled rates are not population rates.
 
