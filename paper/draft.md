@@ -200,7 +200,7 @@ The scoring convention matters less than the benchmark debate suggests, at least
 Code, unit sets, checker outputs, pre-registrations and verification logs are in the project repository (github.com/NilayRaut/humanitarians-fellowship). `evidence.md` maps each number to its file and commit. RAGTruth is MIT-licensed. Checker versions are pinned in `requirements-claimcheck.txt`.
 
 ## Authorship and AI use
-Nilay R. set the research question, scope and rules, and ran the verification steps recorded in `VERIFICATION.md`. Claude Code (Anthropic) built and ran the analysis pipeline, ran the AI label pilots, and drafted this manuscript using the Research Paper Recipe workflow. An AI review pass (CRITIQ) is recorded in `review.md`. The author is responsible for checking every claim against the sources before submission.
+Nilay R. set the research question, scope and rules, and ran the verification steps recorded in `VERIFICATION.md`. Claude Code (Anthropic) built and ran the analysis pipeline, ran the AI label pilots, and drafted this manuscript using the Research Paper Recipe workflow. An AI review pass (CRITIQ) is recorded in `review.md`. Before submission, Nilay R. checks each claim against its source and is accountable for the final text.
 
 ## References
 See `references.md`. Only those entries are cited.
