@@ -1,0 +1,936 @@
+{
+ "pilot_spans": 180,
+ "matched_to_units": 180,
+ "cells": [
+  {
+   "checker": "lettuce_span_hit",
+   "task": "ALL",
+   "verdict": "TRUE",
+   "flagged": 54,
+   "n": 56,
+   "pct": 96.4,
+   "wilson": [
+    87.9,
+    99.0
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "ALL",
+   "verdict": "IN_SOURCE",
+   "flagged": 38,
+   "n": 46,
+   "pct": 82.6,
+   "wilson": [
+    69.3,
+    90.9
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "ALL",
+   "verdict": "GENERIC",
+   "flagged": 42,
+   "n": 48,
+   "pct": 87.5,
+   "wilson": [
+    75.3,
+    94.1
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "ALL",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 15,
+   "n": 17,
+   "pct": 88.2,
+   "wilson": [
+    65.7,
+    96.7
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "ALL",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 13,
+   "n": 13,
+   "pct": 100.0,
+   "wilson": [
+    77.2,
+    100.0
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "QA",
+   "verdict": "TRUE",
+   "flagged": 21,
+   "n": 21,
+   "pct": 100.0,
+   "wilson": [
+    84.5,
+    100.0
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "QA",
+   "verdict": "IN_SOURCE",
+   "flagged": 15,
+   "n": 16,
+   "pct": 93.8,
+   "wilson": [
+    71.7,
+    98.9
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "QA",
+   "verdict": "GENERIC",
+   "flagged": 20,
+   "n": 21,
+   "pct": 95.2,
+   "wilson": [
+    77.3,
+    99.2
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "QA",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 1,
+   "n": 1,
+   "pct": 100.0,
+   "wilson": [
+    20.7,
+    100.0
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "QA",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 1,
+   "n": 1,
+   "pct": 100.0,
+   "wilson": [
+    20.7,
+    100.0
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Summary",
+   "verdict": "TRUE",
+   "flagged": 23,
+   "n": 25,
+   "pct": 92.0,
+   "wilson": [
+    75.0,
+    97.8
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Summary",
+   "verdict": "IN_SOURCE",
+   "flagged": 12,
+   "n": 13,
+   "pct": 92.3,
+   "wilson": [
+    66.7,
+    98.6
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Summary",
+   "verdict": "GENERIC",
+   "flagged": 7,
+   "n": 7,
+   "pct": 100.0,
+   "wilson": [
+    64.6,
+    100.0
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Summary",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 3,
+   "n": 4,
+   "pct": 75.0,
+   "wilson": [
+    30.1,
+    95.4
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Summary",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 11,
+   "n": 11,
+   "pct": 100.0,
+   "wilson": [
+    74.1,
+    100.0
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Data2txt",
+   "verdict": "TRUE",
+   "flagged": 10,
+   "n": 10,
+   "pct": 100.0,
+   "wilson": [
+    72.2,
+    100.0
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Data2txt",
+   "verdict": "IN_SOURCE",
+   "flagged": 11,
+   "n": 17,
+   "pct": 64.7,
+   "wilson": [
+    41.3,
+    82.7
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Data2txt",
+   "verdict": "GENERIC",
+   "flagged": 15,
+   "n": 20,
+   "pct": 75.0,
+   "wilson": [
+    53.1,
+    88.8
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Data2txt",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 11,
+   "n": 12,
+   "pct": 91.7,
+   "wilson": [
+    64.6,
+    98.5
+   ]
+  },
+  {
+   "checker": "lettuce_span_hit",
+   "task": "Data2txt",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 1,
+   "n": 1,
+   "pct": 100.0,
+   "wilson": [
+    20.7,
+    100.0
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "ALL",
+   "verdict": "TRUE",
+   "flagged": 30,
+   "n": 44,
+   "pct": 68.2,
+   "wilson": [
+    53.4,
+    80.0
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "ALL",
+   "verdict": "IN_SOURCE",
+   "flagged": 19,
+   "n": 37,
+   "pct": 51.4,
+   "wilson": [
+    35.9,
+    66.6
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "ALL",
+   "verdict": "GENERIC",
+   "flagged": 24,
+   "n": 36,
+   "pct": 66.7,
+   "wilson": [
+    50.3,
+    79.8
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "ALL",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 9,
+   "n": 15,
+   "pct": 60.0,
+   "wilson": [
+    35.7,
+    80.2
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "ALL",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 7,
+   "n": 12,
+   "pct": 58.3,
+   "wilson": [
+    32.0,
+    80.7
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "QA",
+   "verdict": "TRUE",
+   "flagged": 13,
+   "n": 15,
+   "pct": 86.7,
+   "wilson": [
+    62.1,
+    96.3
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "QA",
+   "verdict": "IN_SOURCE",
+   "flagged": 2,
+   "n": 11,
+   "pct": 18.2,
+   "wilson": [
+    5.1,
+    47.7
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "QA",
+   "verdict": "GENERIC",
+   "flagged": 8,
+   "n": 13,
+   "pct": 61.5,
+   "wilson": [
+    35.5,
+    82.3
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "QA",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 0,
+   "n": 1,
+   "pct": 0.0,
+   "wilson": [
+    0.0,
+    79.3
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "QA",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 1,
+   "n": 1,
+   "pct": 100.0,
+   "wilson": [
+    20.7,
+    100.0
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Summary",
+   "verdict": "TRUE",
+   "flagged": 11,
+   "n": 22,
+   "pct": 50.0,
+   "wilson": [
+    30.7,
+    69.3
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Summary",
+   "verdict": "IN_SOURCE",
+   "flagged": 5,
+   "n": 10,
+   "pct": 50.0,
+   "wilson": [
+    23.7,
+    76.3
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Summary",
+   "verdict": "GENERIC",
+   "flagged": 4,
+   "n": 7,
+   "pct": 57.1,
+   "wilson": [
+    25.0,
+    84.2
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Summary",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 4,
+   "n": 4,
+   "pct": 100.0,
+   "wilson": [
+    51.0,
+    100.0
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Summary",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 5,
+   "n": 10,
+   "pct": 50.0,
+   "wilson": [
+    23.7,
+    76.3
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Data2txt",
+   "verdict": "TRUE",
+   "flagged": 6,
+   "n": 7,
+   "pct": 85.7,
+   "wilson": [
+    48.7,
+    97.4
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Data2txt",
+   "verdict": "IN_SOURCE",
+   "flagged": 12,
+   "n": 16,
+   "pct": 75.0,
+   "wilson": [
+    50.5,
+    89.8
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Data2txt",
+   "verdict": "GENERIC",
+   "flagged": 12,
+   "n": 16,
+   "pct": 75.0,
+   "wilson": [
+    50.5,
+    89.8
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Data2txt",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 5,
+   "n": 10,
+   "pct": 50.0,
+   "wilson": [
+    23.7,
+    76.3
+   ]
+  },
+  {
+   "checker": "hhem",
+   "task": "Data2txt",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 1,
+   "n": 1,
+   "pct": 100.0,
+   "wilson": [
+    20.7,
+    100.0
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "ALL",
+   "verdict": "TRUE",
+   "flagged": 21,
+   "n": 31,
+   "pct": 67.7,
+   "wilson": [
+    50.1,
+    81.4
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "ALL",
+   "verdict": "IN_SOURCE",
+   "flagged": 8,
+   "n": 18,
+   "pct": 44.4,
+   "wilson": [
+    24.6,
+    66.3
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "ALL",
+   "verdict": "GENERIC",
+   "flagged": 6,
+   "n": 10,
+   "pct": 60.0,
+   "wilson": [
+    31.3,
+    83.2
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "ALL",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 4,
+   "n": 7,
+   "pct": 57.1,
+   "wilson": [
+    25.0,
+    84.2
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "ALL",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 8,
+   "n": 10,
+   "pct": 80.0,
+   "wilson": [
+    49.0,
+    94.3
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "QA",
+   "verdict": "TRUE",
+   "flagged": 6,
+   "n": 6,
+   "pct": 100.0,
+   "wilson": [
+    61.0,
+    100.0
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "QA",
+   "verdict": "IN_SOURCE",
+   "flagged": 1,
+   "n": 2,
+   "pct": 50.0,
+   "wilson": [
+    9.5,
+    90.5
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "QA",
+   "verdict": "GENERIC",
+   "flagged": 1,
+   "n": 1,
+   "pct": 100.0,
+   "wilson": [
+    20.7,
+    100.0
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "QA",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  },
+  {
+   "checker": "minicheck",
+   "task": "QA",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  },
+  {
+   "checker": "minicheck",
+   "task": "Summary",
+   "verdict": "TRUE",
+   "flagged": 12,
+   "n": 22,
+   "pct": 54.5,
+   "wilson": [
+    34.7,
+    73.1
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "Summary",
+   "verdict": "IN_SOURCE",
+   "flagged": 1,
+   "n": 10,
+   "pct": 10.0,
+   "wilson": [
+    1.8,
+    40.4
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "Summary",
+   "verdict": "GENERIC",
+   "flagged": 3,
+   "n": 7,
+   "pct": 42.9,
+   "wilson": [
+    15.8,
+    75.0
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "Summary",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 2,
+   "n": 4,
+   "pct": 50.0,
+   "wilson": [
+    15.0,
+    85.0
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "Summary",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 8,
+   "n": 10,
+   "pct": 80.0,
+   "wilson": [
+    49.0,
+    94.3
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "Data2txt",
+   "verdict": "TRUE",
+   "flagged": 3,
+   "n": 3,
+   "pct": 100.0,
+   "wilson": [
+    43.8,
+    100.0
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "Data2txt",
+   "verdict": "IN_SOURCE",
+   "flagged": 6,
+   "n": 6,
+   "pct": 100.0,
+   "wilson": [
+    61.0,
+    100.0
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "Data2txt",
+   "verdict": "GENERIC",
+   "flagged": 2,
+   "n": 2,
+   "pct": 100.0,
+   "wilson": [
+    34.2,
+    100.0
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "Data2txt",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 2,
+   "n": 3,
+   "pct": 66.7,
+   "wilson": [
+    20.8,
+    93.9
+   ]
+  },
+  {
+   "checker": "minicheck",
+   "task": "Data2txt",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  },
+  {
+   "checker": "factcg",
+   "task": "ALL",
+   "verdict": "TRUE",
+   "flagged": 20,
+   "n": 28,
+   "pct": 71.4,
+   "wilson": [
+    52.9,
+    84.7
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "ALL",
+   "verdict": "IN_SOURCE",
+   "flagged": 8,
+   "n": 12,
+   "pct": 66.7,
+   "wilson": [
+    39.1,
+    86.2
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "ALL",
+   "verdict": "GENERIC",
+   "flagged": 3,
+   "n": 8,
+   "pct": 37.5,
+   "wilson": [
+    13.7,
+    69.4
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "ALL",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 2,
+   "n": 4,
+   "pct": 50.0,
+   "wilson": [
+    15.0,
+    85.0
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "ALL",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 8,
+   "n": 10,
+   "pct": 80.0,
+   "wilson": [
+    49.0,
+    94.3
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "QA",
+   "verdict": "TRUE",
+   "flagged": 6,
+   "n": 6,
+   "pct": 100.0,
+   "wilson": [
+    61.0,
+    100.0
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "QA",
+   "verdict": "IN_SOURCE",
+   "flagged": 2,
+   "n": 2,
+   "pct": 100.0,
+   "wilson": [
+    34.2,
+    100.0
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "QA",
+   "verdict": "GENERIC",
+   "flagged": 1,
+   "n": 1,
+   "pct": 100.0,
+   "wilson": [
+    20.7,
+    100.0
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "QA",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  },
+  {
+   "checker": "factcg",
+   "task": "QA",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  },
+  {
+   "checker": "factcg",
+   "task": "Summary",
+   "verdict": "TRUE",
+   "flagged": 14,
+   "n": 22,
+   "pct": 63.6,
+   "wilson": [
+    43.0,
+    80.3
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "Summary",
+   "verdict": "IN_SOURCE",
+   "flagged": 6,
+   "n": 10,
+   "pct": 60.0,
+   "wilson": [
+    31.3,
+    83.2
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "Summary",
+   "verdict": "GENERIC",
+   "flagged": 2,
+   "n": 7,
+   "pct": 28.6,
+   "wilson": [
+    8.2,
+    64.1
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "Summary",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 2,
+   "n": 4,
+   "pct": 50.0,
+   "wilson": [
+    15.0,
+    85.0
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "Summary",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 8,
+   "n": 10,
+   "pct": 80.0,
+   "wilson": [
+    49.0,
+    94.3
+   ]
+  },
+  {
+   "checker": "factcg",
+   "task": "Data2txt",
+   "verdict": "TRUE",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  },
+  {
+   "checker": "factcg",
+   "task": "Data2txt",
+   "verdict": "IN_SOURCE",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  },
+  {
+   "checker": "factcg",
+   "task": "Data2txt",
+   "verdict": "GENERIC",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  },
+  {
+   "checker": "factcg",
+   "task": "Data2txt",
+   "verdict": "UNVERIFIABLE",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  },
+  {
+   "checker": "factcg",
+   "task": "Data2txt",
+   "verdict": "FALSE/CONTRA",
+   "flagged": 0,
+   "n": 0,
+   "pct": null,
+   "wilson": null
+  }
+ ]
+}
