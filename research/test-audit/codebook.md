@@ -22,7 +22,7 @@ What they taught is cited per rule below.
 4. **FALSE.** Not derivable from the source, and a reference contradicts it as of the source's date. Content that is true today but wasn't true then counts as FALSE.
    - *Evidence:* v1 found 5/60 FALSE, all in Summary. Two were anachronisms (a name first used publicly after the article's date; an intervention that began after it). Only Summary raters had the date rule in v1.
 5. **GENERIC.** Advice, opinion, hedging or filler with no checkable fact ("a cozy atmosphere", "always check the label").
-   - *Evidence:* 25% of v1 and 28% of v2. Most of these are in Data2txt.
+   - *Evidence:* 25% of v1 and 28% of v2, mostly in QA and Data2txt (v1 + v2: QA 21, Data2txt 20, Summary 7).
 6. **UNVERIFIABLE.** A checkable fact, but no qualifying reference within the time limit. Also used when the fact is about a private business or person.
    - *Evidence:* 7/60 in v1 and 10/120 in v2, mostly specific Yelp businesses.
 
