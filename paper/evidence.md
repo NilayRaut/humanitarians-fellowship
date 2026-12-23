@@ -1,4 +1,4 @@
-# Evidence ledger for `draft.md` (2026-12-23)
+# Evidence ledger for `draft.md` (2026-12-23, revision 2)
 
 Each claim in the draft maps to a source. Research-repo files are given with their branch and commit. Access states are `artifact inspected`, `full text read` (the relevant passage was found in the paper's text), `abstract read` and `not opened`.
 
@@ -22,6 +22,12 @@ Each claim in the draft maps to a source. Research-repo files are given with the
 | 1,827 train `implicit_true` spans | `research/test-audit/README.md` (practice mode count) | Artifact inspected |
 | Codebook rules for the audit | `research/test-audit/codebook.md` (feat/test-audit-prep @ a0cb4f7) | Fixed before any judging |
 | LettuceDetect trains on `implicit_true` as positives; LettuceDetect v1 checkpoint selection | `detector-audit.md` (feat/claimcheck-explore) | Code read; checkpoint point is inferred, so the draft leaves it out |
+| Table 5 / §5.3: checker flags by pilot verdict | `results/flag_by_verdict.{json,md}`, `flag-by-verdict-results.md` (feat/flag-by-verdict @ 8dffa02; plan @ 6e9b7b2) | AI-run; not reviewed by Nilay |
+| Per-task pilot counts; reweighted shares (27 / 27 / 32 / 3%); either-rater TRUE 66/180 | v1 `label-check/agreement.txt`, v2 `agreement.txt`; computed 2026-12-23 | Arithmetic; weights = flagged Baseless train spans 800 / 161 / 860 |
+| Resolution rule (both TRUE, else non-TRUE, else rater 1) | `scripts/label_check_agreement.py` | Code read |
+| P-E paired test; length bins; Subtle-only; Data2txt Subtle-only; fragments | claimcheck-explore README "Prediction check" and `tables.md` rows `len*`, `subtle_only_posthoc`, `d2t_subtle` | Artifact inspected |
+| LettuceDetect sentence-flag row of Table 1 | `tables.md` rows `lettuce_sentence_flag` | Artifact inspected |
+| What was pre-registered vs added after the results | `PREDICTIONS-claude.md` (amendments, "Note added 2026-12-18 ~03:20") | Artifact inspected |
 | Predictions committed before checkers ran | `PREDICTIONS-claude.md`; VERIFICATION step 2 | Verified by Nilay |
 
 ## Outside sources
@@ -32,16 +38,18 @@ Each claim in the draft maps to a source. Research-repo files are given with the
 | gomezgarcia2026 | 1,928 of 14,289 gold spans (13.5% by count); cap of 90.5% char-overlap span recall; official split 15,090 / 2,700 | PDF text, abstract, §2.1 and line "1,928 of 14,289 gold spans" | Full text read 2026-12-23 |
 | cao2022 | 862 extrinsic hallucinated entities: 441 factual, 421 non-factual | Table 3 | Full text read 2026-12-23. The table also lists 55 intrinsic. The source model (BART) is not re-checked, so the draft doesn't name it |
 | qi2025 | LLM judges detect clearly non-factual content more easily than factual-but-unfaithful content | §5 RQ3, Figure 4 | Full text read 2026-12-23. **The earlier notes' 40.5% / 94.9% for GPT-4o were not found in the ACL text and were removed** |
-| peisakhovsky2026 | Similar pattern; swap design | Not opened: arXiv HTML returned 404 | `[CITATION NEEDED]` stays in the draft |
-| ding2025 | Out-Dependent class; mostly misclassified as faithful | Not re-opened 2026-12-23 | `[CITATION NEEDED]` stays |
-| bao2025 | FaithBench "benign" class | Not re-opened | Metadata only |
+| peisakhovsky2026 | "Extrinsic Correct" is the most common category of undetected inconsistency across all models tested (150 per model); built on summarisation data | §6 Error analysis, Figure 5 | Full text read 2026-12-23 (arXiv PDF 2509.22582) |
+| ding2025 | Out-Dependent class; zero-shot LLMs without external knowledge "struggle to detect Out-Dependent unfaithfulness"; summarisation | Conclusion | Full text read 2026-12-23. The earlier wording "mostly misclassified as faithful" was replaced with the paper's own |
+| bao2025 | "Benign: clearly a hallucination, but supported by world knowledge"; evaluation groups "consistent + benign" | §1 list; annotation and evaluation sections | Full text read 2026-12-23 |
 | maynez2020 | Intrinsic vs extrinsic; faithfulness vs factuality | Not re-opened | Nilay read it 12-07 (hours log) |
 | tamber2025 | HHEM-2.1-Open trained on RAGTruth train | §2 | Quote checked 12-18 (HANDOFF) |
-| tang2024, lei2025, kovacs2025 | Training data of each checker | Not re-opened | Metadata only |
-| dubanowska2025 | Task type drives much of the AUC | Not re-opened | Metadata only |
+| tang2024 | MiniCheck trained on synthetic C2D / D2C data plus a 21K ANLI subset | §3, §4 | Full text read 2026-12-23 |
+| lei2025 | FactCG trained on synthetic CG2C data with ANLI, following MiniCheck; RAGTruth validation used for analysis only | §4.1, Table 2, training details | Full text read 2026-12-23 |
+| kovacs2025 | LettuceDetect trained on RAGTruth | Not re-opened | Metadata plus code read (`detector-audit.md`) |
+| dubanowska2025 | A naive classifier using only task type (D2T → hallucinated) is a strong baseline on RAGTruth | Table 3 and the text before it | Full text read 2026-12-23 |
 | kamoi2023 | WiCE claim–evidence pairs | Not re-opened | Used in the E′ pilot (feat/wice-pilot) |
 
 ## Access limits
 - The fetch tool refused UNESCO, Britannica and the Wayback Machine.
-- The arXiv HTML for 2509.22582 returned 404.
+- The arXiv HTML for 2509.22582 returned 404; the arXiv PDF was used instead.
 - ACL PDFs were read by local text extraction (`pdftotext`), not from the rendered pages.
