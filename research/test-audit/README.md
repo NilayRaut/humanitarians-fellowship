@@ -7,7 +7,7 @@ RAGTruth marks 101 test spans as "correct, but not in the source" (`implicit_tru
 
 ## Before you start (in this order)
 1. **Decide the codebook.** Read `codebook-draft.md` and make its 10 decisions. Save the result as `codebook.md`, remove the draft banner, and commit it. If the verdict list changes, edit `VERDICTS` at the top of `scripts/audit_test.py` to match.
-2. **Write your predictions** (P1/P2) and commit them before the pilot. The Hard rules say predictions come before results, and Claude's predictions don't count as yours.
+2. **Write your predictions** (P1/P2) and commit them before the pilot. The Hard rules say predictions come before results, and Claude's predictions don't count as yours. (Update 2026-12-27: the committed predictions are AI-assisted; `predictions.md` says so.)
 3. **The 6 spans you've already seen.** Nothing on disk records which ones they are. If you can recover their response ids, put one per line in `research/test-audit/seen.local.txt`; the tool then marks them "ON YOUR SEEN LIST". Either way, the tool asks "Seen this span before?" on every span.
 
 ## Step 1: the 10-span timed pilot

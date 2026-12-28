@@ -70,4 +70,10 @@ Options and the evidence for each are in `codebook-draft.md`. Rule used where op
 **Before the pilot:** the auditor's own predictions (P1/P2) are committed in `predictions.md` before any span is judged.
 
 ## Amendments
-(none yet)
+
+**2026-12-27, before the pilot (no test span judged).** Order of checks changed: GENERIC is now asked third, before TRUE_NOT_IN_SOURCE and FALSE. The order is IN_SOURCE, CONTRADICTED_BY_SOURCE, GENERIC, TRUE_NOT_IN_SOURCE, FALSE, UNVERIFIABLE.
+- *Reason:* it saves searching for a reference when a span has no checkable fact.
+- *Unchanged:* the six definitions, and the number keys in `scripts/audit_test.py` (GENERIC is still 5).
+- *Comparison with the AI pilots:* their codebooks list GENERIC after TRUE and FALSE but set no explicit order for it, so a borderline GENERIC / TRUE span could be filed differently here.
+
+**2026-12-27, before the pilot.** The "Before the pilot" line above calls the predictions the auditor's own. They were AI-assisted: see the disclosure in `predictions.md`.
