@@ -1,0 +1,6 @@
+file '/home/nilay/Projects/humanitarians-fellowship/videos/08-progress-2026-12-21/clips/B00.mp4'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/08-progress-2026-12-21/clips/B01.mp4'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/08-progress-2026-12-21/clips/B02.mp4'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/08-progress-2026-12-21/clips/B03.mp4'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/08-progress-2026-12-21/clips/B04.mp4'
+file '/home/nilay/Projects/humanitarians-fellowship/videos/08-progress-2026-12-21/clips/B05.mp4'

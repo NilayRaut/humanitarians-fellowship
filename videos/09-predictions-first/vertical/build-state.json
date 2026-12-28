@@ -1,0 +1,21 @@
+{
+  "status": "ready",
+  "output": "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/hai-predictions-first-vertical.mp4",
+  "sha256": "2da1007c07002bf1ab197dc531e785796bdcac45dd2ceda80831e378cf6d4e30",
+  "duration_s": 50.166666666666664,
+  "input_sha256": {
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/media/B00.png": "bb873eb4060222dddf019f80eeb221ef84d4f7401a40c18f80641c0979101a88",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/media/B01.png": "7da529d05ebbf9d40d25f4fb85206ba68062df5f640b4264cb2e5c541d08fbcb",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/media/B02.png": "72ec88516133f27e122eadf76c448e2d5f2fe91e94527446fb0bf8e3f9459656",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/media/B03.png": "bdaf410c56b88df750b5604521731bd77e546f97e7566b9fc34f94a9961257ee",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/media/B04.png": "d24e6df6fee752f5bdaa6220cd8f80ac026e44f36fa1d8e94107fdde3fa85c7e",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/media/B05.png": "0adf9425bdeca48ef205059bc66a8445e5dd60589939fc26a0fd79c4a3609d24",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/mp3/beat-B00.mp3": "20f51fdfefc2a858f39f80983d92a450b54c7732101e5e46c0ef6fe986747b59",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/mp3/beat-B01.mp3": "7361e3d013dff461fcd5b8abaf0a9abef6914bd3d1ef93dc8a84abf6d9d4cac9",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/mp3/beat-B02.mp3": "f91fe858efdd12854fa3254228d2aa6f3e9128504094dc39b868fc41c986b9bb",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/mp3/beat-B03.mp3": "2a5dd27a1c8c95dddae9cb87e7494012e18d47fa51add6918722c4dae3d7a3f3",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/mp3/beat-B04.mp3": "5d0e8c344c677205ea7772f42d002a8db54158364f9cb21f3809b562e55eef42",
+    "/home/nilay/Projects/humanitarians-fellowship/videos/09-predictions-first/vertical/mp3/beat-B05.mp3": "52e30f57f41ea671dcf5f45883894f93f434c09465628d3621b7e69680b94731"
+  },
+  "at": "2026-12-28T02:42:25.071841+00:00"
+}
