@@ -171,7 +171,7 @@ Only the pairwise AUROCs have bootstrap CIs (1,000 resamples). The mixed AUROCs 
 
 **Audit procedure.**
 - **What the auditor knows.** Every span carries the flag, so the audit is not blind to RAGTruth's label. The auditor had seen 6 of the spans before, and the tool records this per span.
-- **Before judging.** Predictions for the audit, whose wording and numbers were generated with an AI assistant, are committed before a 10-span timed pilot, which sets the time limit per span.
+- **Before judging.** AI-assisted predictions for the audit are committed before a 10-span timed pilot, which sets the time limit per span.
 - **Self-agreement.** 30 random spans are re-judged at least three days later, with the earlier answers hidden.
 - **What gets published.** Only counts and agreement figures, never test text.
 
