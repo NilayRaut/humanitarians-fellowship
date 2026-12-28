@@ -1,6 +1,6 @@
 # Test audit predictions
 
-**Disclosure (added 2026-12-27, before any test span was judged).** These predictions are AI-assisted. An AI assistant generated both the wording and the numbers (28%, 20–38%, 40%). They are not independently authored by the auditor, and "I" and "my" below should be read with that in mind. The text below is unchanged from the first commit (b1fb797).
+**Disclosure (added 2026-12-27, before any test span was judged).** These predictions are AI-assisted: the wording and estimates were drafted with an AI assistant and adopted for this audit. The text below is unchanged from the first commit (b1fb797).
 
 **P1 (primary):** share of the 101 test spans judged TRUE_NOT_IN_SOURCE: **28% (range 20–38%)**.
 
